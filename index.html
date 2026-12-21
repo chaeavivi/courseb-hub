@@ -119,6 +119,15 @@ h2{margin:0 0 6px;font-size:clamp(26px,3.6vw,34px);line-height:1.15;letter-spaci
 .prog .bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
 .prog .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
 .prog span{font:700 15px var(--num)}
+.ghrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.ghrow label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.ghrow input{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+@media(max-width:620px){.ghrow{grid-template-columns:minmax(0,1fr)}}
+.ghmsg{min-height:1.6em;font-size:15px;margin:10px 0 0}
+.ghmsg.ok{color:var(--ink);font-weight:600}.ghmsg.err{color:var(--red);font-weight:600}
+.ghlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.ghlist a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.ghlist a b{font-family:var(--num)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.done{background:var(--red);border-color:var(--red);color:#fff}
@@ -176,6 +185,16 @@ h2{margin:0 0 6px;font-size:clamp(26px,3.6vw,34px);line-height:1.15;letter-spaci
     <div class="prog"><div class="bar"><i id="bar"></i></div><span id="count">0 / 0</span></div>
     <div id="svcs"></div>
     <p class="note">쿠팡 파트너스는 12/29 전날까지 가입해 두면 수업 시간을 아낄 수 있습니다. 수익을 실제로 정산받으려면 본인 인증과 계좌 등록이 필요합니다.</p>
+
+    <div class="sec" id="github"><h3>GitHub 아이디 등록</h3><span>12/30 협업 실습 초대에 씁니다</span></div>
+    <form class="ghrow" id="ghform" autocomplete="off">
+      <label>이름<input id="gh-name" maxlength="20" placeholder="예: 김민지" required></label>
+      <label>GitHub 아이디<input id="gh-id" maxlength="60" placeholder="예: minji-kim (github.com/ 뒤의 이름)" autocapitalize="off" spellcheck="false" required></label>
+      <button class="btn" type="submit" id="gh-send">등록</button>
+    </form>
+    <p class="ghmsg" id="gh-msg" role="status" aria-live="polite"></p>
+    <p class="note">같은 이름으로 다시 등록하면 아이디가 바뀝니다. 강사가 이 목록으로 실습 저장소에 협업자 초대를 보냅니다.</p>
+    <ul class="ghlist" id="gh-list" aria-label="등록된 GitHub 아이디"></ul>
   </section>
 
   <section class="panel" id="tab-d28" role="tabpanel"></section>
@@ -503,6 +522,37 @@ function loadBrand(){try{const o=JSON.parse(store.get(KEY)||'null');if(o)F.forEa
 let rt;
 $('#bform').addEventListener('input',()=>{saveBrand();clearTimeout(rt);rt=setTimeout(renderAll,300)});
 $('#bform').addEventListener('submit',e=>e.preventDefault());
+
+/* github id */
+const GH_URL='https://script.google.com/macros/s/AKfycbyhPc4mwtmxiCyzWFoP3IC8w_QEfg4X1xX7-PW3ysHlqc67BVTRDXGKTckzwXcgDfhYxQ/exec';
+const GH_RE=/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
+const ghClean=v=>v.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\/.*$/,'');
+function ghMsg(t,c){const m=$('#gh-msg');m.textContent=t;m.className='ghmsg '+(c||'')}
+async function ghLoad(){
+  try{const r=await fetch(GH_URL);const d=await r.json();if(!d.ok)return;
+    const ul=$('#gh-list');ul.replaceChildren(...d.rows.map(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href='https://github.com/'+encodeURIComponent(x.github);a.target='_blank';a.rel='noopener';a.textContent=x.name+' ';const b=document.createElement('b');b.textContent='@'+x.github;a.append(b);li.append(a);return li}));
+  }catch(e){}
+}
+try{const g=JSON.parse(store.get('ghReg')||'null');if(g){$('#gh-name').value=g.name||'';$('#gh-id').value=g.github||''}}catch(e){}
+$('#ghform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#gh-name').value.trim(),github=ghClean($('#gh-id').value),btn=$('#gh-send');
+  if(!name){ghMsg('이름을 입력해 주세요.','err');return}
+  if(!GH_RE.test(github)){ghMsg('GitHub 아이디 형식을 확인해 주세요. 영문·숫자·하이픈만 됩니다.','err');return}
+  btn.disabled=true;ghMsg('확인하는 중입니다...');
+  try{
+    const u=await fetch('https://api.github.com/users/'+encodeURIComponent(github));
+    if(u.status===404){ghMsg('GitHub에 없는 아이디입니다. 철자를 확인해 주세요.','err');btn.disabled=false;return}
+  }catch(err){}
+  try{
+    const r=await fetch(GH_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,github})});
+    const d=await r.json();
+    if(d.ok){store.set('ghReg',JSON.stringify({name,github}));$('#gh-id').value=github;ghMsg(d.updated?'아이디를 바꿨습니다: @'+github:'등록했습니다: @'+github,'ok');ghLoad()}
+    else ghMsg(d.error||'등록하지 못했습니다. 다시 시도해 주세요.','err');
+  }catch(err){ghMsg('등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.','err')}
+  btn.disabled=false;
+});
+ghLoad();
 
 /* boot */
 loadBrand();renderAll();renderSvcs();renderTools();
