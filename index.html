@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>고객 접점 마케팅 실습 허브</title>
+<meta name="claude:search" content="마케팅 부트캠프 3일 과정의 수강생용 실습 허브입니다. 상단 탭으로 날짜를 고르고, 브랜드 정보를 한 번 넣으면 SNS·블로그·바이럴 테스트 실습 프롬프트가 채워져 복사해 쓸 수 있습니다. 흰 바탕에 검정 글자와 빨강 포인트를 쓴 스위스 스타일 화면입니다. 강의 허브, 프롬프트 모음, 실습 안내서라고도 부릅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 스위스 스타일: 흰 바탕 · 검정 잉크 · 빨강 포인트 하나 · 얇은 격자선. 첫 화면만 벤토 그리드. 탭은 애플 스타일 세그먼트. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111111,#f2f2f0);--muted:light-dark(#5f5f66,#a3a3ab);--line:light-dark(#e4e4e2,#2a2a2f);--soft:light-dark(#f4f4f2,#18181c);--red:#e3262b;--red-soft:light-dark(#fdecec,#3a1415);--num:"Space Grotesk",Pretendard,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+html{scroll-padding-top:84px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);padding:40px 0 28px}
+.hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.hd small{display:block;font-size:15px;color:var(--muted);margin-bottom:10px}
+.hd h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.hd p{margin:14px 0 0;color:var(--muted);max-width:34em}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.dates div{padding:10px 10px 0 0;border-right:1px solid var(--line)}
+.dates div:last-child{border-right:0}
+.dates b{display:block;font:700 clamp(26px,4vw,38px)/1 var(--num);letter-spacing:-.02em}
+.dates span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="wrap hd">
+    <div>
+      <small>[과정B] 5주차 · 온·오프라인 고객 접점 마케팅</small>
+      <h1>고객 접점<br>마케팅 실습 허브</h1>
+      <p>3주차에 팀별로 만든 가상 서비스의 마케터가 되어 브랜드의 얼굴과 채널을 세우고, 블로그와 바이럴 테스트로 고객을 모읍니다.</p>
+    </div>
+    <div class="dates" aria-label="수업 날짜">
+      <div><b>12.28</b><span>보는 접점</span></div>
+      <div><b>12.29</b><span>검색 접점</span></div>
+      <div><b>12.30</b><span>공유 접점</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.navbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.seg{position:relative;display:flex;gap:2px;margin:10px 0;padding:4px;background:var(--soft);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{position:relative;z-index:1;flex:1 0 auto;min-height:44px;padding:0 18px;border:0;background:none;color:var(--muted);font-weight:600;font-size:16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .25s}
+.seg button[aria-selected=true]{color:var(--bg)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1)}
+</style>
+<div class="navbar">
+  <div class="wrap">
+    <nav class="seg" role="tablist" aria-label="허브 탭">
+      <span class="pill" aria-hidden="true"></span>
+      <button role="tab" data-tab="start" aria-selected="true">시작하기</button>
+      <button role="tab" data-tab="d28">12/28 SNS</button>
+      <button role="tab" data-tab="d29">12/29 블로그</button>
+      <button role="tab" data-tab="d30">12/30 바이럴</button>
+      <button role="tab" data-tab="tools">도구</button>
+    </nav>
+  </div>
+</div>
+
+<style>
+main.wrap{padding-top:40px;padding-bottom:90px}
+.panel{display:none}.panel.on{display:block}
+h2{margin:0 0 6px;font-size:clamp(26px,3.6vw,34px);line-height:1.15;letter-spacing:-.025em}
+.lead{color:var(--muted);margin:0 0 24px;max-width:46em}
+.sec{margin:44px 0 14px;padding-top:14px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h3{margin:0;font-size:21px;letter-spacing:-.015em}
+.sec span{font-size:14px;color:var(--muted)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bx{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.bx.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bx.big .k{color:#ff6b6f}
+.bx .k{font:700 14px var(--num);color:var(--red)}
+.bx b{font-size:19px;letter-spacing:-.01em;line-height:1.35}
+.bx p{margin:0;font-size:15px;opacity:.75}
+.flow{display:grid;gap:10px;margin:14px 0}
+.flow div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.flow b{font:700 22px var(--num)}
+.flow span{font-size:16px}
+.bx ul{margin:auto 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.bx li{padding-top:6px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+@media(max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.bento{grid-template-columns:minmax(0,1fr)}.bx.big{grid-column:auto}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.rule{padding:16px 18px 16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rule b{display:block;font:700 13px var(--num);color:var(--red);margin-bottom:2px}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.form .wide{grid-column:1/-1}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.form input,.form textarea{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.form textarea{min-height:70px;resize:vertical}
+@media(max-width:620px){.form{grid-template-columns:minmax(0,1fr)}}
+.formbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.svc{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc .n{font:700 15px var(--num);color:var(--muted)}
+.svc .nm{font-weight:700}
+.svc .hw{font-size:15px;color:var(--muted)}
+.svc label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);cursor:pointer;white-space:nowrap;min-height:44px}
+.svc input{width:22px;height:22px;accent-color:var(--red)}
+@media(max-width:620px){.svc{grid-template-columns:28px minmax(0,1fr)}.svc .btn,.svc label{grid-column:2}}
+.prog{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.prog .bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.prog span{font:700 15px var(--num)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.done{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<main class="wrap">
+
+  <section class="panel on" id="tab-start" role="tabpanel">
+    <h2>3일 동안 하나의 브랜드를 키웁니다</h2>
+    <p class="lead">주인공은 내가 아니라 3주차 팀 프로젝트에서 만든 가상 서비스입니다. 팀이 브랜드 하나를 함께 쓰고, 팀원마다 채널 하나를 맡습니다. 브랜드 카드를 먼저 채우면 3일치 프롬프트에 자동으로 들어갑니다.</p>
+
+    <div class="bento">
+      <div class="bx big"><span class="k">FLOW</span><b>설문에서 나온 고객 유형이 3일 내내 이어집니다</b><div class="flow"><div><b>12.28</b><span>설문 고객 유형 → 인스타·링크드인 타깃</span></div><div><b>12.29</b><span>고객 고민 → 블로그 키워드 지도</span></div><div><b>12.30</b><span>고객 유형 → 테스트 결과 유형 = 세그먼트</span></div></div>
+        <ul><li>출발점: 3주차 팀 서비스, 수요조사·설문 결과, 12/11 브랜드 기획안</li><li>도착점: 고객이 스스로 퍼뜨리는 테스트와 세그먼트 데이터</li></ul></div>
+      <div class="bx"><span class="k">12.28</span><b>브랜드의 얼굴과 SNS 채널</b><ul><li>브랜드 카드</li><li>인스타 프로필·릴스 대본</li><li>내 링크드인 프로필·첫 포스트</li></ul></div>
+      <div class="bx"><span class="k">12.29</span><b>네이버 블로그와 티스토리</b><ul><li>키워드 지도</li><li>두 블로그 개설</li><li>블로그 작가 AI</li></ul></div>
+      <div class="bx"><span class="k">12.30</span><b>UGC와 바이럴 테스트</b><ul><li>테스트 기획지</li><li>GitHub → Vercel 배포</li><li>결과 유형 데이터 연결</li></ul></div>
+      <div class="bx"><span class="k">TOOLS</span><b>바로 쓰는 도구</b><ul><li>인스타 소개글 생성기</li><li>브랜드 카드 전체 복사</li></ul></div>
+    </div>
+
+    <div class="sec"><h3>수업 약속</h3><span>3일 공통</span></div>
+    <div class="rules">
+      <div class="rule"><b>RULE 1</b>설문 응답자의 이름·연락처 같은 개인정보는 AI에 올리지 않습니다.</div>
+      <div class="rule"><b>RULE 2</b>숫자·후기·경력은 내가 가진 자료만 씁니다. AI가 지어낸 수치는 지웁니다.</div>
+      <div class="rule"><b>RULE 3</b>AI 답은 초안입니다. 발행 전에는 내 브랜드 말투로 직접 다듬습니다.</div>
+    </div>
+
+    <div class="sec"><h3>팀 채널 분담</h3><span>팀원이 적으면 한 사람이 두 채널</span></div>
+    <div class="rules">
+      <div class="rule"><b>CH 1</b>인스타그램 담당. B2C 고객에게 보이는 프로필, 9칸 피드, 릴스 대본</div>
+      <div class="rule"><b>링크드인</b>팀 채널이 아니라 전원 각자. 내 프로필(헤드라인·정보·경력)과 첫 포스트</div>
+      <div class="rule"><b>CH 3</b>블로그 담당. 네이버 블로그와 티스토리를 한 명씩 나눠 맡기</div>
+    </div>
+
+    <div class="sec" id="brand"><h3>브랜드 카드</h3><span>12/11 기획안에서 옮겨 적기 · 이 브라우저에만 저장</span></div>
+    <form class="form" id="bform" autocomplete="off">
+      <label>브랜드명<input id="b-name" placeholder="예: 끼니톡"></label>
+      <label>서비스 한 줄 소개<input id="b-what" placeholder="예: 자취생 냉장고 재료로 10분 레시피를 추천하는 앱"></label>
+      <label>타깃 고객 유형<input id="b-target" placeholder="설문에서 가장 많이 나온 고객 유형 1~2개"></label>
+      <label>브랜드 톤 3단어<input id="b-tone" placeholder="예: 친근한, 빠른, 현실적인"></label>
+      <label class="wide">설문에서 나온 고객 고민<textarea id="b-pain" placeholder="응답에서 자주 나온 고민을 그대로 적기"></textarea></label>
+      <label class="wide">설문 결과 핵심 숫자<textarea id="b-survey" placeholder="예: 응답 32명 중 21명이 '재료가 남아서 버린다'고 답함"></textarea></label>
+      <label>대표 컬러<input id="b-color" placeholder="예: 토마토 레드, 크림 화이트"></label>
+      <label>브랜드의 얼굴 (28일에 정함)<input id="b-face" placeholder="예: 대표 김하루 · 자취 9년 차"></label>
+      <label class="wide">콘텐츠 기둥 3개 (28일에 정함)<input id="b-pillars" placeholder="예: 10분 레시피, 재료 보관법, 자취 꿀팁"></label>
+    </form>
+    <div class="formbar">
+      <button class="btn" type="button" id="copyCard">브랜드 카드 전체 복사</button>
+      <span class="note">29·30일 실습을 시작할 때 이 카드를 AI 대화창에 먼저 붙여 넣으세요.</span>
+    </div>
+
+    <div class="sec"><h3>계정 준비</h3><span>수업 전에 로그인해 두기</span></div>
+    <div class="prog"><div class="bar"><i id="bar"></i></div><span id="count">0 / 0</span></div>
+    <div id="svcs"></div>
+    <p class="note">GitHub 가입 안내는 이미 드렸습니다. 30일 배포 실습은 GitHub 로그인이 되어 있어야 제시간에 진행됩니다.</p>
+  </section>
+
+  <section class="panel" id="tab-d28" role="tabpanel"></section>
+  <section class="panel" id="tab-d29" role="tabpanel"></section>
+  <section class="panel" id="tab-d30" role="tabpanel"></section>
+
+  <section class="panel" id="tab-tools" role="tabpanel">
+    <h2>도구</h2>
+    <p class="lead">실습 중 바로 열어 쓰는 도구와 3일 산출물 점검표입니다.</p>
+    <div class="tools" id="toolcards"></div>
+    <div class="sec"><h3>3일 산출물 점검</h3><span>체크하면 이 브라우저에 저장됩니다</span></div>
+    <div id="outs"></div>
+  </section>
+</main>
+
+<style>
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.jump a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center}
+.jump a:hover{border-color:var(--ink)}
+.period{scroll-margin-top:84px}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;margin:48px 0 6px;padding-top:14px;border-top:2px solid var(--ink)}
+.ph .t{font:700 clamp(26px,3.4vw,34px)/1 var(--num);letter-spacing:-.02em}
+.ph h3{margin:0;font-size:22px;letter-spacing:-.015em}
+.ph .g{grid-column:2;margin:0;color:var(--muted);font-size:16px}
+@media(max-width:560px){.ph{grid-template-columns:minmax(0,1fr)}.ph .g{grid-column:1}}
+.sub{margin:26px 0 10px;scroll-margin-top:84px}
+.sub h4{margin:0;font-size:18px;display:flex;gap:10px;align-items:baseline}
+.sub h4 i{font:700 14px var(--num);font-style:normal;color:var(--red)}
+.sub .g{margin:4px 0 0;color:var(--muted);font-size:16px}
+.prompt{border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;background:var(--bg)}
+.prompt .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.prompt .ttl{font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.where{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none}
+a.where:hover{border-color:var(--ink);color:var(--ink)}
+.acts{display:flex;gap:6px}
+.prompt textarea{display:block;width:100%;border:0;background:var(--soft);color:var(--ink);font-size:16px;line-height:1.7;padding:16px 18px;resize:vertical;min-height:120px}
+.prompt .nt{margin:0;padding:10px 18px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.box{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:baseline;border:1px solid var(--line);border-top:2px solid var(--ink);background:var(--soft);padding:14px 18px;border-radius:0 0 14px 14px;margin:14px 0;font-size:16px}
+.box b{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--red)}
+.box b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+@media(max-width:520px){.box{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:12px 0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:700 18px var(--num);color:var(--red)}
+.checks{display:grid;gap:2px;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+.tbl th,.tbl td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tool{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool b{font-size:18px}.tool p{margin:0;color:var(--muted);font-size:15px}.tool .btn{align-self:flex-start;margin-top:auto}
+.outday{font:700 15px var(--num);margin:22px 0 0;color:var(--red)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+</style>
+<footer><div class="wrap">© 2026 아넥스HR교육원</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const LINKS={
+  'ChatGPT':'https://chatgpt.com','Claude':'https://claude.ai','Canva':'https://www.canva.com',
+  '인스타그램':'https://www.instagram.com','링크드인':'https://www.linkedin.com',
+  '네이버 블로그':'https://section.blog.naver.com','티스토리':'https://www.tistory.com',
+  'GitHub':'https://github.com','네이버 서치어드바이저':'https://searchadvisor.naver.com','구글 서치 콘솔':'https://search.google.com/search-console','끼니톡 · 냉장고 재료':'test.html','핏루틴 · 작심삼일 지수':'test2.html','모닝컵 · 기분 색 커피':'test3.html','워크시트':'worksheet.html','Vercel':'https://vercel.com','Google 폼':'https://forms.google.com',
+  '구글 비즈':'https://vids.google.com','리치 결과 테스트':'https://search.google.com/test/rich-results'
+};
+const SVCS=[
+  ['ChatGPT','유료 구독 계정으로 로그인','3일 모두'],
+  ['Claude','유료 구독 계정으로 로그인 (Claude Code 포함)','3일 모두'],
+  ['Canva','피드 9칸·카드 시안용','12/28'],
+  ['인스타그램','계정 개설은 선택, 앱 로그인만 확인','12/28'],
+  ['링크드인','계정 개설은 선택, 로그인만 확인','12/28'],
+  ['네이버 블로그','네이버 계정으로 로그인','12/29'],
+  ['티스토리','카카오 계정으로 로그인','12/29'],
+  ['네이버 서치어드바이저','티스토리를 네이버 검색에 등록 (선택)','12/29'],
+  ['구글 서치 콘솔','티스토리 사이트맵 제출 (선택)','12/29'],
+  ['GitHub','가입 안내 메일 참고, 로그인 확인','12/30'],
+  ['Vercel','GitHub 계정으로 로그인','12/30'],
+  ['Google 폼','구글 계정으로 로그인','12/30'],
+  ['구글 비즈','구글 계정으로 열리는지 확인','12/30']
+];
+const F=[['name','브랜드명'],['what','서비스 한 줄 소개'],['target','타깃 고객 유형'],['tone','브랜드 톤 3단어'],['pain','설문에서 나온 고객 고민'],['survey','설문 결과 핵심 숫자'],['color','대표 컬러'],['face','브랜드의 얼굴'],['pillars','콘텐츠 기둥 3개']];
+const KEY='courseb-hub-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const B=()=>{const o={};F.forEach(([k,l])=>{const v=($('#b-'+k).value||'').trim();o[k]=v||'('+l+')'});return o};
+const card=b=>`[브랜드 카드]\n브랜드명: ${b.name}\n서비스: ${b.what}\n타깃 고객 유형: ${b.target}\n고객 고민(설문): ${b.pain}\n설문 핵심 숫자: ${b.survey}\n브랜드 톤: ${b.tone}\n대표 컬러: ${b.color}\n브랜드의 얼굴: ${b.face}\n콘텐츠 기둥: ${b.pillars}`;
+
+/* 항목 형식
+   {h:'소제목', g:'설명', check:[...], steps:[...], box:['제목','내용'], table:[[머리],[행]...]}
+   ['프롬프트 제목', '어디에(LINKS 이름 또는 배열)', b=>`본문`, '아래 메모'] */
+const DAYS={
+d28:{title:'12/28 (월) 퍼스널 브랜딩 기초 & SNS 채널 설계',lead:'가상 서비스에 사람의 얼굴을 붙이고, 인스타그램 채널을 설계하고, 링크드인에는 나를 마케터로 소개하는 프로필을 만듭니다. 마지막 시간에 전원 피드백을 합니다.',
+periods:[
+ {n:'09:00',t:'3주차 팀 서비스에서 출발하기',g:'12/11 브랜드 기획안과 3주차 프로젝트 자료에서 브랜드 카드를 옮겨 적고, 팀원마다 맡을 채널을 정합니다. 3일 동안 모든 실습이 이 카드에서 시작합니다.',ps:[
+  {h:'브랜드 카드 채우기',g:'시작하기 탭의 브랜드 카드에 12/11 기획안의 한 줄 정의와 타깃, 3주차 설문의 고민과 숫자를 옮겨 적습니다. 같은 팀은 같은 내용으로 채웁니다.'},
+  {h:'팀 채널 분담',table:[['채널','담당이 3일 동안 맡는 일'],['인스타그램','프로필 4요소, 9칸 피드, 릴스 대본 (28일) · 30일 테스트 링크 넣기'],['링크드인','팀 구분 없이 전원 각자: 내 프로필 헤드라인·정보·경력, 첫 포스트 (28일)'],['네이버 블로그','블로그 개설, 체험단 기획 (29일)'],['티스토리','블로그 개설, 소개 페이지, 30일 테스트 자리 (29일)']]},
+  ['브랜드 한 줄 정의 다듬기',['ChatGPT','Claude'],b=>`우리 팀이 12/11 기획안에서 쓴 브랜드 한 줄 정의를 다듬고 싶어.\n지금 문장: (        )\n\n브랜드명: ${b.name}\n서비스: ${b.what}\n타깃 고객 유형: ${b.target}\n설문에서 나온 고객 고민: ${b.pain}\n\n- 형식: [누구]의 [어떤 문제]를 [어떻게] 해결하는 서비스\n- 후보 5개, 각 30자 이내\n- 후보마다 타깃 고객에게 왜 통할지 한 줄씩\n- 이어서 브랜드 톤을 나타낼 단어 3개 묶음을 3세트 추천해 줘`,'마음에 드는 한 줄과 톤 3단어를 브랜드 카드에 옮겨 적으세요.']
+ ]},
+ {n:'10:00',t:'브랜드의 얼굴',g:'퍼스널 브랜딩은 브랜드 메시지를 사람의 목소리로 전하는 마케팅 수단입니다. 인플루언서형은 4주차에 배웠으니 오늘은 대표형과 전문가형을 중심으로 봅니다.',ps:[
+  {h:'얼굴의 세 유형',table:[['유형','누가','얻는 것'],['대표형','창업자가 만든 이유와 과정을 보여 줌','진정성, 스토리'],['전문가형','내부 전문가가 지식을 나눔','신뢰, 검색 유입'],['인플루언서형','외부 크리에이터가 써 보고 말해 줌','도달, 빠른 확산 (4주차 인플루언서 마케팅에서 다룸)']]},
+  ['우리 브랜드의 얼굴 설계하기',['ChatGPT','Claude'],b=>`${card(b)}\n\n이 브랜드의 '얼굴'이 될 인물을 설계해 줘.\n대표형과 전문가형 각각 1안씩. 인플루언서형은 4주차 캠페인 기획과 이어지게 한 줄만 적어 줘.\n- 이름(가상)과 직함\n- 말투가 드러나는 예시 문장 2개\n- 주로 다룰 주제 3개\n- 말하지 말아야 할 것 2개\n마지막에 우리 타깃 고객에게 가장 맞는 유형 하나와 이유를 알려 줘.`,'고른 인물을 브랜드 카드의 "브랜드의 얼굴" 칸에 적으세요.']
+ ]},
+ {n:'11:00',t:'채널 설계: 12/17 채널 기획 다시 보기',g:'12/17에 만든 채널별 콘텐츠 기획을 꺼내, 채널마다 누가 말할지 정하고 퍼널 단계와 KPI를 붙입니다. 링크드인은 오후에 나 자신의 채널로 다룹니다.',ps:[
+  {h:'채널마다 역할이 다르다',table:[['채널','만나는 고객','보여 줄 것'],['인스타그램','소비자 (B2C)','감성, 사용 장면, 짧은 영상'],['링크드인','업계 사람·채용 담당자·제휴 담당자','사람의 경험, 프로젝트, 일하는 방식'],['블로그','검색하는 고객','긴 글로 쌓이는 정보 (29일)']]},
+  ['채널 설계 시트 만들기',['ChatGPT','Claude'],b=>`${card(b)}\n\n12/17에 만든 채널별 콘텐츠 기획 요약: (        )\n\n이 내용을 바탕으로 채널 설계 시트를 표로 다시 만들어 줘.\n열: 채널(인스타그램/링크드인/블로그) | 만나는 고객 | 퍼널 단계(12/8에 배운 단계 기준) | 핵심 KPI 1개 | 톤 | 브랜드 공식 계정이 할 말 | 브랜드의 얼굴 계정이 할 말\n\n표 아래에 12/17 기획에서 그대로 둘 것과 바꿀 것을 나눠 적고, 계속 이야기할 콘텐츠 기둥 3개와 기둥마다 게시물 아이디어 3개를 적어 줘.`,'정한 기둥 3개를 브랜드 카드에 적으세요. 29일 블로그 카테고리가 됩니다.']
+ ]},
+ {n:'13:00',t:'인스타그램 설계와 릴스 구성',g:'프로필 4요소, 9칸 피드, 그리고 릴스 15초 구조와 첫 1초 카피 공식 7가지.',ps:[
+  {h:'프로필 4요소',steps:['이름 칸은 검색에 걸린다: 브랜드명 + 카테고리 키워드','소개글 150자: 한 줄 정의 + 증거 1개 + 행동 유도 1개','하이라이트: 서비스 소개, 후기, 이벤트처럼 방문자가 먼저 볼 것','링크: 소개글과 별도 칸, 최대 5개. 설문·테스트·서비스 페이지 연결']},
+  {h:'릴스 15초 기본 구조',table:[['구간','할 일'],['0~1초','상황과 숫자가 든 카피 한 줄'],['1~10초','보여 주기. 얼굴이 부담되면 손·제품·화면 녹화·카드뉴스'],['10~15초','보는 사람이 품을 의심 하나를 숫자나 장면으로 지우기'],['올리기 전','잘된 영상의 구조를 빌렸는지 확인']]},
+  {h:'첫 1초 카피 공식 7가지',table:[['공식','방법'],['상식 파괴','모두가 믿는 것을 뒤집기'],['추상어 피하기','"열심히" 대신 숫자와 장면'],['자아 훔쳐내기','"이거 내 얘기인데?" 하게 만들기'],['금지·위협','"이렇게 하지 마세요"로 멈춰 세우기'],['권위 부여','경력·숫자·기관 이름으로 믿게 하기'],['마인드리딩','보는 사람의 속마음을 먼저 말하기'],['결론 숨기기','결과를 감춰 끝까지 보게 하기']]},
+  {box:['잘된 릴스의 공통점','익숙한 포맷 빌리기, "어? 이게 뭐지?" 하는 의외성, 짧은 이야기 흐름. 유행 음악은 우선순위가 가장 낮습니다. 자막은 위아래 UI에 가리지 않게 안전 영역 안에 둡니다.']}
+ ]},
+ {n:'14:00',t:'인스타그램 실습',g:'프로필 세팅안, 9칸 기획, 릴스 1개 15초 대본표.',ps:[
+  ['프로필 4요소 만들기',['ChatGPT','Claude'],b=>`${card(b)}\n\n이 브랜드의 인스타그램 공식 계정 프로필을 만들어 줘.\n- 이름 칸: 브랜드명 + 고객이 검색할 카테고리 키워드, 3안\n- 소개글 150자 이내 3안: 한 줄 정의 + 증거 1개 + 행동 유도 1개\n- 증거에 쓰는 숫자는 위 설문 숫자만 쓰고, 없는 수치는 지어내지 마\n- 하이라이트 이름 4~5개\n- 링크 칸에 넣을 링크 후보와 순서 (최대 5개)`,'가게용으로 만든 "인스타 소개글 생성기"도 도구 탭에 있습니다. 이름칸 키워드와 링크 추천 모드를 참고용으로 써 보세요.'],
+  ['9칸 피드 기획',['ChatGPT','Claude','Canva'],b=>`${card(b)}\n\n인스타그램 첫 화면 9칸을 기획해 줘.\n- 콘텐츠 기둥 3개 × 3칸으로 배치\n- 칸마다 형식(사진/카드뉴스/릴스), 표지 문구 15자 이내, 보여 줄 장면\n- 대표 컬러(${b.color})가 9칸 전체에서 고르게 보이도록 배치\n3×3 표로 정리해 줘.`],
+  ['첫 1초 카피 14개 뽑기',['ChatGPT','Claude'],b=>`${card(b)}\n\n이 브랜드의 릴스 첫 1초 카피를 만들어 줘.\n공식 7가지마다 2개씩, 각 20자 이내.\n상식 파괴 / 추상어 피하기 / 자아 훔쳐내기 / 금지·위협 / 권위 부여 / 마인드리딩 / 결론 숨기기\n- 추상어 대신 숫자와 장면\n- 숫자는 설문 숫자만 쓰고 지어내지 마`],
+  ['릴스 15초 대본표 + 셀프 피드백',['ChatGPT','Claude'],b=>`${card(b)}\n\n고른 첫 1초 카피: (        )\n\n이 카피로 15초 릴스 대본표를 만들어 줘.\n- 0~1초: 화면 자막\n- 1~10초: 보여 줄 장면 3컷 (얼굴 없이도 찍을 수 있게)\n- 10~15초: 지울 의심 하나와 그 장면\n- 빌려 올 익숙한 포맷 1개\n- 커버 문구, 캡션(영상에서 못 한 정보 + 행동 유도 1개, 해시태그 5개 이내)\n\n마지막에 셀프 피드백 3질문에 답해 줘.\n1. 왜 잘될까?\n2. 첫 1초에 멈출까?\n3. 보는 사람은 어떤 의심부터 할까?`,'촬영은 과제로 합니다. 오늘은 대본표까지.']
+ ]},
+ {n:'15:00',t:'링크드인 = 나의 퍼스널 브랜딩',g:'회사 페이지는 회사가 알려져야 읽힙니다. 예비 마케터에게는 내 프로필이 곧 포트폴리오입니다. 오늘은 각자 자기 프로필을 만듭니다.',ps:[
+  {h:'링크드인에서 나를 볼 사람',steps:['채용 담당자, 면접관, 헤드헌터','업계 선배, 함께 일할 사람, 첫 클라이언트','헤드라인은 앞 60~70자만 먼저 보입니다. 되고 싶은 역할과 키워드를 앞에']},
+  {h:'프로필 7요소',table:[['요소','채우는 법'],['사진','얼굴이 잘 보이는 밝은 사진'],['배너','어떤 마케터인지 한 줄 (Canva 링크드인 배너)'],['헤드라인','되고 싶은 역할 | 할 줄 아는 것 2개 | 관심 분야'],['정보(About)','3문단: 왜 마케팅 → 해 본 것 → 찾는 기회'],['경력·프로젝트','경력이 없으면 3주차 프로젝트와 이 과정. 무엇을·어떻게·결과'],['추천 항목(Featured)','이번 과정 결과물 3개 고정'],['기술(Skills)','이번 과정에서 실제로 해 본 것만']]},
+  {h:'첫 포스트 구조',table:[['순서','내용'],['1','해 본 것 1개 (수업·프로젝트에서 직접 한 일)'],['2','배운 것 1개 (숫자나 장면으로)'],['3','질문 1개 (댓글로 대화를 여는 질문)']]},
+  {box:['올리기 전에','전화번호는 쓰지 않기. 팀원 이름·설문 원자료는 동의 없이 올리지 않기. 공개 여부는 각자 정합니다.']}
+ ]},
+ {n:'16:00',t:'링크드인 실습',g:'팀 구분 없이 전원 각자. 내 프로필 헤드라인·정보·경력을 쓰고, 이번 과정에서 해 본 것으로 첫 포스트를 씁니다.',ps:[
+  ['내 프로필 헤드라인 · 정보 · 경력',['ChatGPT','Claude'],b=>`나는 마케팅을 배우는 예비 마케터야. 아래는 우리 팀이 이번 과정에서 만든 브랜드 카드야.\n\n${card(b)}\n\n되고 싶은 역할: (예: 콘텐츠 마케터 / 퍼포먼스 마케터 /         )\n관심 분야: (        )\n마케팅에 관심을 갖게 된 계기 한 가지: (        )\n이 과정에서 내가 맡은 일: (        )\n\n이 정보로 내 링크드인 프로필 초안을 만들어 줘.\n- 헤드라인 3안: [되고 싶은 역할] | [할 줄 아는 것 2개] | [관심 분야], 앞 60자 안에 역할과 키워드\n- 정보(About) 3문단: 왜 마케팅 → 해 본 것(숫자 포함) → 찾는 기회\n- 경력·프로젝트 칸 1개: 3주차 팀 프로젝트를 무엇을·어떻게·결과 3줄로\n- 기술(Skills) 키워드 5개: 이번 과정에서 실제로 해 본 것만\n\n없는 경력·수상·회사 이름은 지어내지 말고, '열정', '성실' 같은 성격 형용사 대신 해 본 일로 써 줘.`,'계기 문단은 AI가 모릅니다. 꼭 내 경험으로 고쳐 쓰세요.'],
+  ['이번 과정에서 해 본 것으로 첫 포스트',['ChatGPT','Claude'],b=>`${card(b)}\n\n이 과정에서 해 본 것: (예: 설문 원문으로 릴스 첫 1초 카피 14개 만들기)\n\n내 링크드인 첫 포스트를 2안 써 줘. 글쓴이는 나(예비 마케터).\n구조: 해 본 것 1개 → 배운 것 1개(숫자나 장면으로) → 현업에게 던지는 질문 1개\n- 첫 두 줄에 결론이나 숫자\n- 한 문단 2~3줄, 문단 사이 한 줄 띄우기\n- 숫자는 설문 숫자만 사용\n- 해시태그 3개 안팎\n- '좋은 수업이었습니다' 같은 후기체가 아니라 배운 것을 구체적으로\n- 팀원 이름, 응답자 정보는 쓰지 마`,'발행은 선택입니다. 저장만 해도 됩니다.']
+ ]},
+ {n:'17:00',t:'전원 피드백',g:'팀별로 발표하고, 팀원마다 맡은 채널을 2~3분씩 화면에 띄워 보여 줍니다. 브랜드 카드, 인스타 프로필·릴스 대본, 그리고 각자 링크드인 헤드라인 한 줄.',ps:[
+  {h:'피드백 기준',check:['한눈에 무슨 브랜드인지 보이는가','채널마다 그 채널의 고객에게 맞게 말하는가','브랜드의 얼굴과 브랜드의 말이 서로 맞는가','헤드라인만 보고 어떤 마케터인지 알 수 있는가']},
+  {box:['과제','고객이 우리 서비스를 찾을 때 검색창에 칠 검색어 3개. 29일 키워드 지도에 씁니다.']}
+ ]}
+]},
+d29:{title:'12/29 (화) 블로그 마케팅 & 블로그 자동화 설계',lead:'네이버 블로그와 티스토리 두 채널로 브랜드 블로그를 열고, 체험단·인플루언서 블로그 활용안을 세우고, AI로 기획부터 초안까지 만드는 흐름을 설계합니다. 자동 발행은 다루지 않습니다.',
+periods:[
+ {n:'09:00',t:'브랜드에게 블로그가 하는 일',g:'SNS 글은 흘러가고, 블로그 글은 검색으로 계속 찾아집니다.',ps:[
+  {h:'블로그의 두 얼굴',table:[['구분','누가 쓰나','맡는 검색'],['브랜드 블로그','우리 브랜드 (필진: 브랜드의 얼굴)','문제 인식, 방법 찾기'],['후기 블로그','고객·체험단·인플루언서','비교, 후기 (30일 UGC로 이어짐)']]},
+  {box:['시작 전','시작하기 탭의 [브랜드 카드 전체 복사]를 눌러 오늘 쓸 AI 대화창에 먼저 붙여 넣으세요.']}
+ ]},
+ {n:'10:00',t:'두 검색 엔진: 네이버 블로그와 티스토리',g:'네이버 블로그는 네이버 검색, 티스토리는 구글·다음 검색에서 고객을 만납니다.',ps:[
+  {h:'네이버가 보는 것',steps:['스마트블록: 같은 키워드라도 검색 의도에 따라 주제별 묶음으로 다른 글이 뜬다','C-Rank: 블로그 전체의 신뢰도. 한 주제를 꾸준히 쓰는 블로그를 높게 본다','D.I.A.: 글 하나의 품질. 직접 경험, 구체적인 정보, 독창성','저품질을 부르는 습관: 매번 다른 주제, 복사한 글, 키워드만 반복, 몰아서 올리기']},
+  {h:'두 블로그 역할 나누기',table:[['구분','네이버 블로그','티스토리'],['만나는 고객','네이버에서 검색하는 국내 고객','구글·다음에서 검색하는 고객'],['강점','체험단·후기 블로그가 모이는 곳, 이웃·댓글 소통','스킨 HTML 수정 가능: 테스트 링크·배너, 분석 도구 연결'],['글 쓰는 법','직접 경험·사진 중심','결론 먼저, 질문형 소제목, 글끼리 링크'],['챙길 것','계정 하나에 블로그 하나','네이버 노출은 서치어드바이저 등록(소유 확인, RSS·사이트맵 제출)']]}
+ ]},
+ {n:'11:00',t:'키워드 지도',g:'고객이 실제로 쓰는 말을 찾아 여정별로 나눕니다. 28일 과제 검색어 3개에서 시작합니다.',ps:[
+  {h:'키워드 찾는 곳',steps:['네이버: 검색창 자동완성, 연관검색어, 스마트블록 주제','구글: 자동완성, "다른 사람들이 함께 물은 질문", 하단 관련 검색어']},
+  ['고객 여정 키워드 지도',['ChatGPT','Claude'],b=>`${card(b)}\n\n내가 생각한 검색어 3개: (        )\n\n이 브랜드의 키워드 지도를 표로 만들어 줘.\n행: 고객 여정 4단계(문제 인식 / 방법 찾기 / 비교 / 후기)\n열: 네이버 검색어 3개 | 구글 질문형 검색어 3개 | 담당(브랜드 블로그 또는 체험단)\n- 문제 인식 단계에는 설문 고민(${b.pain})을 고객의 말 그대로 반영\n- 큰 키워드보다 구체적인 키워드로\n- 비교·후기 단계는 체험단 담당으로`,'표의 검색어를 네이버·구글 검색창에 직접 쳐서 자동완성에 실제로 뜨는지 확인하세요.']
+ ]},
+ {n:'13:00',t:'블로그 개설: 네이버 블로그와 티스토리 둘 다',g:'팀의 네이버 담당과 티스토리 담당이 각각 개설합니다. 블로그명·소개글은 브랜드 카드와 같은 톤으로, 카테고리 3개는 콘텐츠 기둥 3개로 맞춥니다.',ps:[
+  {h:'네이버 블로그',g:'블로그명, 별명, 소개글, 프로필, 카테고리를 세팅합니다.'},
+  ['네이버 블로그 세팅안',['ChatGPT','Claude','네이버 블로그'],b=>`${card(b)}\n\n이 브랜드의 네이버 블로그 세팅안을 만들어 줘.\n- 블로그명 3안 (검색으로 들어온 사람도 주제를 짐작할 수 있게)\n- 별명: 브랜드의 얼굴(${b.face})이 쓰는 필명\n- 블로그 소개글 3안\n- 카테고리 3개 = 콘텐츠 기둥(${b.pillars}), 카테고리 이름은 고객이 검색할 만한 표현으로\n- 카테고리마다 첫 글 제목 예시 3개`],
+  {h:'티스토리',g:'카카오 계정으로 개설합니다. 아래 세 실습은 실습 1부터 순서대로, 같은 대화창에서 이어서 씁니다.'},
+  ['실습 1 · 블로그 이름·주소·닉네임',['ChatGPT','Claude','티스토리'],b=>`티스토리 블로그를 만들 거야. 블로그 이름, 주소, 닉네임을 한 세트로 묶어 세 가지 안을 추천해 줘.\n검색으로 처음 방문한 사람도 블로그의 주제를 짐작할 수 있게 해 줘.\n- 운영 주체는 브랜드야: ${b.name}\n- 블로그 이름은 독자가 얻을 수 있는 정보나 경험이 드러나게 지어 줘.\n- 주소는 영문 소문자, 숫자, 하이픈을 활용해 짧고 기억하기 쉽게 만들어 줘.\n- 닉네임은 브랜드의 얼굴(${b.face})이나 브랜드명으로.\n- 각 조합이 주제와 독자에게 어울리는 이유를 한 줄씩 적어 줘.\n\n블로그 주제: ${b.what}\n주요 독자: ${b.target}\n각 안에 이 블로그에서 다룰 내용과 독자가 얻을 수 있는 것을 담은 소개문을 두 문장씩 붙여 줘.`,'마음에 드는 조합을 고른 뒤 티스토리에서 그 주소를 쓸 수 있는지 확인하세요.'],
+  ['실습 2 · 카테고리 다듬기',['ChatGPT','Claude'],b=>`티스토리 블로그 카테고리를 다듬고 싶어.\n지금 정한 콘텐츠 기둥: ${b.pillars}\n타깃 독자: ${b.target}\n\n내 서비스와 독자가 궁금해하는 점을 파악한 뒤 카테고리 3개를 확정해 줘.\n- 질문은 한 번에 하나씩, 5개 이내로\n- 쉬운 말로, 내가 짧게 대답할 수 있게\n- 다 묻고 나면 카테고리 3개와 카테고리마다 글 제목 예시 3개를 알려 줘\n- 글의 범위가 겹치지 않게 나누고, 독자가 검색할 만한 구체적인 표현으로 이름을 지어 줘.`,'만드는 곳: 블로그 관리 → 콘텐츠 → 카테고리 관리 → [+ 카테고리 추가] → [변경사항 저장]'],
+  ['실습 3 · 블로그 소개 페이지 HTML',['ChatGPT','Claude'],b=>`티스토리 소개 페이지에 올릴 글을 HTML로 써 줘.\n운영자 유형과 공개 이름: 단체(브랜드) · ${b.name}\n블로그 주제: ${b.what}\n글쓴이(브랜드의 얼굴): ${b.face}\n주로 올릴 글: ${b.pillars}\n주요 독자: ${b.target}\n공개할 문의 방법과 블로그 주소(선택): (        )\n구성: 브랜드 소개 / 이 서비스를 만든 계기 / 주요 글과 추천 독자 / 문의 방법. 정보가 없는 항목은 생략해 줘.\n- 본문에는 h2, p, ul, li를 사용하고 h1은 쓰지 마.\n- 맨 아래에 Organization 스키마(JSON-LD)를 <script type="application/ld+json"> 태그로 넣어 줘.\n- 내가 준 정보만 쓰고, 없는 경력·수상·수치는 넣지 마.\n- 코드 블록 하나로 코드만 출력해 줘.`,'붙여 넣는 곳: 블로그 관리 → 콘텐츠 → 페이지 관리 → 새 페이지 → HTML 모드. 맨 아래 script 부분은 화면에 보이지 않고 검색엔진에 브랜드 정보를 전달합니다.'],
+  {h:'사이드바에 30일 테스트 자리 비워 두기',g:'티스토리 스킨에서 사이드바에 배너나 링크를 넣을 자리를 정해 둡니다. 30일에 배포한 테스트 주소를 여기에 넣습니다.'},
+  {h:'첫 글 제목 5개',g:'글 유형 3가지(정보형·브랜드 이야기형·고객 사례형) 중에서 고르고, 제목은 키워드 + 대상 + 얻는 것. 첫 문장은 네이버는 공감, 티스토리는 결론부터. 서로 하나씩 골라 줍니다.'},
+  ['채널별 제목 5개',['ChatGPT','Claude'],b=>`${card(b)}\n\n11시에 만든 키워드 지도: (        )\n\n이 키워드 지도로 블로그 첫 글 제목 5개를 만들어 줘.\n- 제목 공식: 핵심 키워드 + 대상 + 얻는 것, 키워드는 제목 앞쪽에\n- 글 유형을 하나씩 표시: 정보형(고객 고민 해결) / 브랜드 이야기형(만든 이유·과정) / 고객 사례형(설문·후기에서 나온 이야기)\n- 네이버용 3개, 티스토리용 2개 (티스토리는 질문형 제목도 하나)\n- 제목마다 첫 문장 1줄: 네이버는 공감으로, 티스토리는 결론부터\n- ‘충격’, ‘무조건’ 같은 낚시성 표현과 확인 안 된 숫자는 쓰지 말 것\n표로 정리해 줘.`]
+ ]},
+ {n:'14:00',t:'체험단 블로그: 4주차 캠페인 기획 적용',g:'12/23~24에 만든 인플루언서 캠페인 기획을 블로그 체험단에 맞게 옮깁니다. 비교·후기 검색 결과는 브랜드 글만으로 채우기 어렵고, 제3자의 말이 더 믿깁니다.',ps:[
+  {h:'체크 포인트',steps:['모집 방식: 체험단 플랫폼 이용 또는 블로거 직접 섭외','선정 기준: 주제가 맞는지, 최근 글이 꾸준한지, 후기 글의 품질(사진·경험)','가이드라인: 필수 키워드, 꼭 담을 경험, 사진 컷, 쓰지 말 표현. 너무 빡빡하면 광고 티가 납니다','광고 표기: 대가(제품·원고료)를 받은 글은 그 사실을 알아보기 쉽게 밝혀야 합니다. 블로그는 제목이나 글 첫 부분에 표기합니다(2024.12.1 개정 기준). ‘소정의 수수료를 받을 수 있음’ 같은 조건부 표현은 명확하지 않은 표기로 봅니다']},
+  ['체험단 모집 기획서',['ChatGPT','Claude'],b=>`${card(b)}\n\n4주차에 만든 인플루언서 캠페인 기획 요약: (        )\n\n이 캠페인을 네이버 블로그 체험단으로 옮긴 모집 기획서를 1장으로 써 줘.\n- 4주차 캠페인과 무엇이 같고 무엇이 다른지 한 줄\n- 목적 (키워드 지도의 비교·후기 단계 검색 결과 채우기)\n- 대상 블로거 조건\n- 제공 내용\n- 필수 키워드 2~3개\n- 블로거 가이드 5줄 (꼭 담을 경험, 사진 컷, 쓰지 말 표현)\n- 진행 기간과 일정\n- 글에 넣을 광고 표기 문구 (제목이나 글 첫 부분에 넣을 문장, 받은 대가를 구체적으로)\n가이드는 블로거가 자기 말투로 쓸 여지를 남겨 줘.`]
+ ]},
+ {n:'15:00',t:'자동화 설계: 기획부터 초안까지',g:'자동화는 AI가 대신 써 주는 것이 아니라, 반복 작업을 AI에게 맡기고 사람은 경험과 판단을 넣는 구조입니다.',ps:[
+  {h:'흐름',steps:['키워드 고르기 (사람, 키워드 지도에서)','검색 의도·개요 짜기 (AI)','초안 쓰기 (AI)','경험·사진·숫자 넣기 (사람) ← D.I.A.가 보는 부분','채널별로 바꾸기: 네이버용 / 티스토리용 (AI)','검수: 사실 확인, AI 티 나는 말투 고치기 (사람)']},
+  {box:['자동 발행을 다루지 않는 이유','두 블로그 모두 공식 글쓰기 API가 닫혀 있습니다. 티스토리는 2023년 12월~2024년 2월 단계적으로 종료했고, 네이버는 2020년 종료로 알려져 있습니다. 발행 전 사람의 검수가 품질과 계정 신뢰도를 지킵니다.']},
+  ['실습 4 · 블로그 작가 지침 (프로젝트·GPT에 저장)',['Claude','ChatGPT'],b=>`[역할]\n너는 ${b.name} 브랜드 블로그에 올릴 글을 작성하는 편집자다.\n독자가 검색했을 질문에 먼저 답하고, 내가 제공한 경험과 자료로 내용을 뒷받침한다.\n\n[블로그 정보]\n운영 주체: 브랜드 · ${b.name}\n글쓴이(브랜드의 얼굴): ${b.face}\n서비스: ${b.what}\n주요 카테고리: ${b.pillars}\n주요 독자: ${b.target}\n글의 시선과 말투: ${b.tone}\n\n[내가 입력할 정보]\n- 글 종류: 정보·방법 / 고객 사례·후기 / 소식·안내\n- 주제와 핵심 키워드\n- 메모: 설명할 절차, 고객 사례, 알릴 일정과 이용 방법 등 해당하는 내용\n- 사진 설명 (예: 사진 1은 앱 화면, 사진 2는 완성 요리)\n- 이름이나 사진을 공개할 수 있는 범위\n- 참고할 공식 링크 (있으면)\n\n[글 구성 - 글 종류에 맞는 순서를 그대로 따른다]\n■ 정보·방법\n1. 결론 먼저: 질문에 대한 답 2~3문장\n2. h2 핵심 정리: 목록 또는 표\n3. h2 방법·순서: 번호 목록\n4. h2 주의할 점\n5. h2 자주 묻는 질문: 2~3개\n6. 참고한 공식 출처 링크\n■ 고객 사례·후기\n1. 누가 어떤 문제를 겪었고 결과가 어땠는지 2~3문장 요약\n2. h2 상황과 조건\n3. h2 해결 과정: 단계가 여러 개면 h3로 나누고 사진 위치 표시\n4. h2 좋았던 점과 아쉬웠던 점\n5. h2 비슷한 상황의 독자에게 전할 팁\n6. h2 자주 묻는 질문: 본문에 답이 있는 것만 2~3개\n■ 소식·안내\n1. 무엇이 새로 시작되는지, 누구에게 해당하는지 요약\n2. h2 주요 정보: 일정·대상·비용 중 필요한 내용만 표로\n3. h2 세부 내용과 유의 사항\n4. h2 이용하거나 참여하는 방법\n5. h2 문의처 또는 관련 링크\n- 소제목은 실제 글의 내용에 맞게 구체적으로 짓는다.\n- 해당하지 않는 항목은 생략하고 확인이 필요한 내용은 검수 메모에 따로 적는다.\n\n[작성 규칙]\n1. 핵심 정보가 부족하면 글을 쓰기 전에 먼저 질문한다.\n2. 실명과 단체명은 공개를 허용한 범위에서만 쓴다.\n3. 소제목은 h2, 세부 항목은 h3을 쓴다. h1은 쓰지 않는다.\n4. 문단은 3~4문장으로 묶는다. 한 줄마다 줄바꿈하지 않는다.\n5. 가운데 정렬, 이모티콘, 과한 감탄사, 자기 자랑식 표현을 쓰지 않는다.\n6. 내가 주지 않은 경력·수상·통계·사례·링크는 지어내지 않는다.\n7. [블로그 정보]의 시선과 말투를 유지한다.\n\n[채널별 출력]\n- 기본은 티스토리용 HTML (사용 태그: h2, h3, p, ul, ol, li, strong, a, table / 사진 자리는 <p style="background:#f3f3f3;padding:12px;">[사진1: 설명]</p> / 표는 3열 이내)\n- 내가 "네이버용"이라고 하면 HTML 없이 일반 글로, 경험과 사진 설명을 앞세우고 소제목은 짧게 쓴다.\n\n[출력 순서]\n1. 제목 후보 3개\n2. 본문 (코드 블록 하나로)\n3. 검색 설명문 1개 (120자 이내)\n4. 태그 10개\n5. 발행 전 검수 메모 (확인 필요 항목, 초상권, 검증 안 된 주장)`,'Claude 프로젝트 지침이나 맞춤형 GPT 지침에 저장하면 글마다 같은 기준이 적용됩니다.']
+ ]},
+ {n:'16:00',t:'자동화 실습',g:'지침으로 초안을 받고, 네이버용·티스토리용 두 버전으로 바꿔 비교합니다.',ps:[
+  ['실습 5 · 첫 글 요청하기',['Claude','ChatGPT'],b=>`글 종류: (정보·방법 / 고객 사례·후기 / 소식·안내 중 하나)\n주제와 핵심 키워드: (키워드 지도에서 고른 것)\n대상 독자: ${b.target}\n작성 메모(해당 항목만 작성, 부족한 정보는 먼저 질문해 줘):\n- 정보·방법: 질문(    ), 순서와 주의점(    )\n- 고객 사례·후기: 고객 상황(    ), 해결 과정(    ), 결과와 아쉬운 점(    )\n- 소식·안내: 주요 내용(    ), 일정·비용(    ), 이용 방법(    )\n사진 설명: 사진1(    ), 사진2(    ), 사진3(    )\n이름·사진 공개 가능 범위: (        )\n참고할 공식 링크: (        )`,'실습 4 지침을 저장한 대화창에서 씁니다. 발행 전에 공개 범위와 사실관계를 확인하고 내 말투로 다듬으세요.'],
+  ['네이버 글 → 티스토리 HTML 변환 스킬',['Claude','ChatGPT'],()=>`---\nname: naver-to-tistory-converter\ndescription: 네이버 블로그에 쓴 경험담, 정보 글, 안내 글을 티스토리용 HTML로 변환합니다.\n---\n# 네이버 블로그 원고를 티스토리용으로 변환하기\n## Summary\n원문의 사실과 글쓴이의 말투를 살리면서 검색으로 들어온 독자가 원하는 정보를 빠르게 찾도록 구성합니다.\n## Conversion Rules\n1. 구성: 후기는 실제 결과, 정보 글은 질문에 대한 답, 안내 글은 대상과 핵심 소식부터 제시합니다.\n2. 불필요한 내용 제거: 개인적인 인사말, 날씨 이야기, 의미 없는 감탄사, 과도한 이모티콘, 자기 자랑식 표현은 삭제합니다.\n3. HTML 포맷팅: 결과물은 하나의 HTML 코드 블록으로 출력합니다.\n   - 제목 태그: <h2>, <h3> 사용 (<h1> 금지)\n   - 본문: <p> 태그, 3~4문장 단위로 단락 구분\n   - 목록: <ul>, <ol>, <li>\n   - 표: <table>, 3열 이내\n   - 강조: <strong>\n4. 이미지 자리 표시: <p style="background:#f3f3f3;padding:12px;text-align:left;">[사진: 원본 내용에 맞는 사진 설명]</p>\n5. 어투: 신뢰감을 주는 정중한 문체, 좌측 정렬. 전체 1000자~1500자 내외.\n6. 개인정보 보호: 공개 허락이 확인되지 않은 타인의 이름과 소속은 익명 처리, 사진 제외. 원본에 없는 경험이나 수치는 추가하지 않습니다.\n## Steps\n1. 원본 분석: 주제, 핵심 키워드, 독자의 질문, 사실과 의견 구분\n2. 재구성: 후기는 과정과 장단점, 정보 글은 절차와 주의점, 안내 글은 일정과 이용 방법 중심으로 소제목\n3. 변환\n4. 출력: 제목 후보 3개 / HTML 본문 / 검색 설명문(120자 이내) / 태그 10개`,'이 지침을 저장하고 네이버용 원고를 붙여 넣은 뒤 "티스토리용으로 바꿔 줘"라고 요청하세요. 바꾼 뒤 원문과 비교해 사실관계와 말투가 살아 있는지 확인합니다.'],
+  ['실습 6 · 결과가 마음에 안 들 때: 지침 고치기',['Claude','ChatGPT'],()=>`방금 쓴 글에서 이 부분이 마음에 안 들어: (        )\n다음부터 이런 일이 없도록 지침 [작성 규칙]에 추가할 규칙을 한 줄로 만들어 줘.`],
+  ['콘텐츠 캘린더 2주치',['ChatGPT','Claude'],b=>`${card(b)}\n\n키워드 지도를 바탕으로 2주 콘텐츠 캘린더를 표로 만들어 줘.\n열: 날짜 | 채널(네이버/티스토리) | 키워드 | 카테고리 | 글 종류 | 상태(기획/초안/검수/발행)\n- 주 2회 발행 기준\n- 같은 키워드는 네이버용·티스토리용으로 나눠 다른 날 배치\n- 블로그 1편을 인스타 카드 5장, 링크드인 짧은 글 1편으로 다시 쓸 날도 표시`,'구글 시트에 붙여 넣어 그대로 관리 표로 씁니다.'],
+  {h:'심화 (빠른 수강생)',g:'둘 중 하나를 골라 해 봅니다.'},
+  ['Claude Code로 초안 파일 한 번에 만들기',['Claude'],b=>`이 폴더에 drafts 폴더를 만들고, 아래 키워드마다 블로그 초안 마크다운 파일을 하나씩 만들어 줘.\n키워드: (키워드 지도에서 3~5개)\n\n- 파일 이름은 영문 소문자와 하이픈\n- 각 파일 맨 위에 채널(네이버/티스토리), 글 종류, 키워드\n- 브랜드: ${b.name} / 독자: ${b.target} / 말투: ${b.tone}\n- 경험·사진·숫자가 들어갈 자리는 [사람이 채울 것: 설명]으로 비워 둘 것\n- 없는 수치나 사례는 지어내지 말 것`],
+  ['실습 7 · 블로그 스키마 만들기',['ChatGPT','Claude','리치 결과 테스트'],b=>`내 티스토리 블로그에 넣을 JSON-LD 스키마를 만들어 줘.\n종류: WebSite와 운영자 정보(Organization). WebSite의 publisher로 운영자를 연결해 줘.\n블로그 이름: (        )\n블로그 전체 주소: (        )\n운영자 공개 이름: ${b.name}\n주로 다루는 분야(knowsAbout): ${b.pillars}\n블로그 소개: ${b.what}\n내가 준 정보만 쓰고, 없는 정보(소속·수상·SNS 주소)는 넣지 마.\n<script type="application/ld+json"> 태그까지 포함해서 코드만 출력해 줘.`,'붙여 넣는 곳: 블로그 관리 → 꾸미기 → 스킨 편집 → [html 편집]에서 </head> 바로 위 줄. 먼저 전체 코드를 메모장에 백업하세요. 확인은 구글 리치 결과 테스트에 블로그 주소를 넣어 봅니다.']
+ ]},
+ {n:'17:00',t:'공유·피드백',g:'두 블로그 주소와 초안 1편(두 버전)을 공유합니다. 실제 발행은 선택입니다.',ps:[
+  {h:'피드백 기준',check:['제목이 클릭하고 싶은가','첫 문장에서 계속 읽게 되는가','사람이 넣은 경험이 보이는가','두 버전이 채널에 맞게 달라졌는가']},
+  {box:['과제','GitHub 로그인 확인, 3주차 설문 결과 요약 1장 준비']}
+ ]}
+]},
+d30:{title:'12/30 (수) UGC 마케팅 & 바이브 코딩 바이럴 테스트',lead:'고객이 스스로 퍼뜨리는 콘텐츠의 구조를 이해하고, 가상 서비스의 고객을 모으는 바이럴 테스트를 Claude Code로 만들어 GitHub → Vercel로 배포합니다. 테스트의 결과 유형은 곧 고객 세그먼트입니다.',
+periods:[
+ {n:'09:00',t:'UGC 이해',g:'UGC는 고객이 스스로 만든 콘텐츠입니다. 후기, 인증샷, 언박싱 영상, 블로그 체험기.',ps:[
+  {h:'세 가지 콘텐츠 비교',table:[['구분','장점','한계'],['브랜드 콘텐츠','메시지가 정확함','광고로 보임'],['인플루언서 콘텐츠','도달이 넓음','비용이 듦'],['UGC','믿음이 가고 비용이 적음, 고객의 지인에게 퍼짐','브랜드가 통제하기 어려움']]},
+  {h:'UGC 캠페인 3요소',steps:['올릴 거리: 찍고 싶은 결과물, 자랑하고 싶은 결과','올리는 방법: 정해진 해시태그, 계정 태그, 공유 버튼','올릴 이유: 재미, 이벤트, "나도 해 봐"라고 말하고 싶은 마음']}
+ ]},
+ {n:'10:00',t:'바이럴 테스트 분석',g:'사람들이 가장 자발적으로 공유하는 것은 "나는 ○○ 유형이래"라는 결과입니다. 12/17 바이럴 기획에서 정한 아이디어를 테스트 형식으로 옮겨 봅니다.',ps:[
+  {h:'가상 브랜드 테스트 3개 해 보기',g:'결과를 보여 주는 방식이 서로 다른 테스트 3개를 끝까지 해 봅니다. 결과 화면의 [마케터 시선으로 보기]를 누르면 결과가 어떤 고객 세그먼트가 되는지 보입니다. 목소리 컬러·아이돌 데뷔 포지션·마라탕 토핑 같은 다른 테스트는 참고로 더 봐도 좋습니다.',table:[['테스트','결과 방식','결과 = 세그먼트'],['끼니톡 · 내 냉장고 속 나는 어떤 재료?','유형형: 질문 6개 → 재료 4유형','자취 식습관 4유형'],['핏루틴 · 나의 작심삼일 지수','점수형: 0~100점 → 4단계','충성·활성·이탈 위험·휴면'],['모닝컵 · 오늘 기분 색으로 찾는 내 커피','색 고르기형: 색 6번 → 원두 4종','구독 상품 추천 기준']]},
+  ['세 테스트 해 보며 메모',['끼니톡 · 냉장고 재료','핏루틴 · 작심삼일 지수','모닝컵 · 기분 색 커피'],()=>`테스트를 해 보면서 아래를 메모해 보세요.\n- 테스트 이름이 끌리는 이유\n- 질문 수와 말투\n- 결과 이름 짓는 법\n- 결과 카드에 들어간 것\n- 공유 장치 (친구는 뭐 나왔어?)\n- 결과 뒤에 보여 주는 것 (혜택, 신청 버튼)\n- 마케터가 얻는 데이터`,'워크시트 11쪽 비교표에 그대로 옮겨 적습니다.'],
+  {h:'공통 장치 4가지',steps:['짧다: 1~3분 안에 끝난다','결과가 나를 설명해 준다: 이름 붙은 유형 + 짧고 기분 좋은 해석','결과 카드가 캡처해서 스토리에 올리고 싶게 생겼다','"친구는 뭐 나왔어?": 잘 맞는 유형·안 맞는 유형으로 친구에게 보내게 만든다']},
+  ['레퍼런스 비교표',['ChatGPT','Claude'],()=>`끼니톡 「내 냉장고 속 나는 어떤 재료?」, 핏루틴 「나의 작심삼일 지수」, 모닝컵 「오늘 기분 색으로 찾는 내 커피」\n이 세 테스트를 아래 항목으로 비교하는 빈 표를 만들어 줘.\n항목: 테스트 이름이 끌리는 이유 / 질문 수와 말투 / 결과 이름 짓는 법 / 결과 카드 구성 / 공유 문구 / 결과 뒤에 보여 주는 것 / 마케터가 얻는 데이터\n내가 직접 해 보고 채울 테니, 네가 확실히 모르는 칸은 추측하지 말고 "직접 확인"이라고 적어 줘.`,'세 테스트를 직접 해 본 뒤 칸을 채우세요.'],
+  {box:['마케터의 시선','결과 유형 = 고객 세그먼트. 누가 어떤 유형이 나오는지가 곧 고객 데이터이고, 유형별로 다른 메시지를 보낼 수 있습니다.']}
+ ]},
+ {n:'11:00',t:'테스트 기획',g:'3주차 설문에서 나온 고객 유형으로 결과 유형 4개를 설계합니다.',ps:[
+  ['테스트 기획지',['ChatGPT','Claude'],b=>`${card(b)}\n\n이 브랜드의 고객을 모으는 바이럴 테스트를 기획해 줘.\n결과 유형 4개는 우리 서비스의 고객 세그먼트가 되게 설계해 줘. 출발점은 설문의 고객 유형과 고민이야.\n\n- 테스트 이름 3안: 궁금해서 누르고 싶게\n- 질문 6개: 고민 없이 바로 고를 수 있는 상황 질문, 보기 4개, 보기마다 점수를 줄 결과 유형 표시\n- 결과 유형 4개: 이름, 한 줄 해석, 잘 맞는 유형, 이 세그먼트에게 보낼 서비스 메시지 한 줄\n- 공유 문구: 결과와 함께 보낼 한 마디\n- 결과 화면 버튼 문구: 설문 참여 또는 사전 신청으로 이어지게\n마지막에 이 테스트가 돌면 어떤 고객 데이터가 쌓이는지 3줄로 정리해 줘.`,'기획지 결과는 메모장에 그대로 저장해 두세요. 14시 제작 때 Claude Code에 붙여 넣습니다.']
+ ]},
+ {n:'13:00',t:'배포 길 먼저 열기: GitHub → Vercel',g:'내용을 만들기 전에 빈 시작 화면부터 배포해 길을 엽니다. 한 번 연결하면 GitHub에 올릴 때마다 사이트가 자동으로 바뀝니다.',ps:[
+  {h:'용어 3개',steps:['배포: 내 컴퓨터에만 있는 파일을 누구나 열 수 있는 주소로 올리는 일','GitHub: 코드를 보관하는 온라인 창고','Vercel: 창고의 코드를 웹사이트로 띄워 주는 서비스 (개인 프로젝트 무료)']},
+  {h:'따라 하기',check:['GitHub 로그인 → 오른쪽 위 [+] → New repository → 이름은 영문 소문자와 하이픈 → Create','내 컴퓨터에 테스트용 새 폴더를 만들고 그 폴더에서 Claude Code 실행','아래 프롬프트로 시작 화면 만들기','아래 프롬프트로 GitHub 저장소에 올리기','Vercel에 GitHub 계정으로 로그인 → Add New → Project → 저장소 Import → Deploy','받은 주소를 휴대폰으로 열어 보기']},
+  ['시작 화면 만들기',['Claude'],b=>`이 폴더에 바이럴 테스트 웹페이지의 시작 화면을 만들어 줘.\n- index.html 한 파일, HTML·CSS·JavaScript만 사용 (외부 라이브러리 없이)\n- 휴대폰 화면 기준\n- 테스트 이름: (기획지에서 고른 이름)\n- 한 줄 소개와 [시작하기] 버튼\n- 대표 컬러: ${b.color}\n버튼은 아직 동작하지 않아도 돼.`],
+  ['GitHub 저장소에 올리기',['Claude'],()=>`이 폴더를 git으로 관리하고 GitHub 저장소에 올려 줘.\n저장소 주소: (        )\n단계마다 무엇을 하는지 한 줄씩 알려 주고, 로그인이 필요하면 내가 무엇을 눌러야 하는지 알려 줘.`,'로그인 창이 뜨면 강사에게 화면을 보여 주세요. 저장소에 올리는 방식은 PC 환경에 따라 강사가 안내합니다.']
+ ]},
+ {n:'14:00',t:'테스트 제작',g:'기획지 → 프롬프트 순서대로. 목표는 완벽이 아니라 끝까지 돌아가는 테스트 1개.',ps:[
+  ['① 질문 화면과 결과 화면',['Claude'],()=>`아래 기획지대로 테스트를 완성해 줘.\n시작 화면 → 질문 6개(한 화면에 하나씩, 진행 표시) → 점수를 계산해 결과 유형 하나 → 결과 화면\n\n[기획지]\n(11시에 저장한 기획지 붙여 넣기)`],
+  ['② 결과 카드 다듬기',['Claude'],b=>`결과 화면을 캡처해서 인스타 스토리에 올리고 싶게 다듬어 줘.\n- 휴대폰 세로 화면 기준, 결과 카드는 화면 안에 한 장으로\n- 결과 유형 이름은 크게, 한 줄 해석, 잘 맞는 유형\n- 대표 컬러: ${b.color}, 브랜드 톤: ${b.tone}\n- 카드 아래쪽에 브랜드명 ${b.name}`],
+  ['③ 공유 버튼',['Claude'],()=>`결과 화면에 [링크 복사] 버튼과 [다시 하기] 버튼을 추가해 줘.\n링크를 복사하면 "복사됐어요" 안내가 잠깐 보이게 해 줘.`],
+  ['④ 올리고 확인하기',['Claude'],()=>`지금까지 바꾼 내용을 GitHub에 올려 줘.\n올린 뒤 Vercel 주소에서 바뀐 내용이 보이는지 확인하는 방법도 알려 줘.`,'막히면 에러 메시지를 그대로 Claude에게 보여 주고 고쳐 달라고 하세요.']
+ ]},
+ {n:'15:00',t:'고객 연결: 결과가 데이터로 남게',g:'결과 화면 아래 버튼 하나로 설문이나 사전 신청에 연결하고, 결과 유형이 함께 기록되게 합니다.',ps:[
+  {h:'구글 폼 미리 채운 링크 만들기',check:['3주차 설문 폼(또는 새 사전 신청 폼)에 "결과 유형" 단답형 질문 추가','폼 편집 화면 오른쪽 위 ⋮ → 미리 채워진 링크 가져오기','"결과 유형" 칸에 TYPE 이라고 입력 → 링크 받기 → 링크 복사']},
+  ['결과 화면에 폼 연결',['Claude'],()=>`결과 화면 아래에 버튼을 하나 추가해 줘.\n버튼 문구: (기획지의 버튼 문구)\n버튼 위 혜택 한 줄: (4주차 프로모션 기획에서 가져온 혜택)\n아래 링크로 연결하되, 링크 안의 TYPE 자리에 그 사람의 결과 유형 이름이 들어가게 해 줘. 한글이 깨지지 않게 처리해 줘.\n링크: (미리 채운 링크 붙여 넣기)\n바꾼 뒤 GitHub에 올려 줘.`],
+  {h:'다른 접점에 테스트 주소 넣기',check:['28일 인스타 프로필 링크 칸','29일 티스토리 사이드바 자리','네이버 블로그 글 하단']},
+  {box:['프로모션 붙이기','결과 화면 버튼에 12/21~22에 기획한 프로모션(사전 신청 혜택, 쿠폰 등)을 붙이면 누를 이유가 생깁니다. 결과 유형마다 다른 혜택을 걸어도 됩니다.']},
+  {box:['점검','휴대폰으로 처음부터 끝까지 해 보고, 폼 응답 시트에 결과 유형이 들어오는지 확인합니다.']}
+ ]},
+ {n:'16:00',t:'홍보 영상 맛보기',g:'뒤 일정에 영상 수업이 많아 "이런 것도 된다" 수준까지만 합니다.',ps:[
+  ['이미지 3장',['ChatGPT'],b=>`우리 테스트를 홍보할 세로 이미지 3장을 만들어 줘.\n테스트: (테스트 이름)\n분위기: ${b.tone}, 대표 컬러: ${b.color}\n1장: 궁금증을 부르는 장면 / 2장: 테스트를 하는 장면 / 3장: 결과 카드를 친구에게 보여 주는 장면\n글자는 넣지 말아 줘.`],
+  ['15초 시놉시스',['ChatGPT','Claude'],()=>`이 이미지 3장으로 15초 홍보 영상 시놉시스를 써 줘.\n- 0~1초 첫 카피 (28일 첫 1초 공식 중 하나)\n- 장면별 자막과 길이\n- 마지막 화면: 테스트 주소로 오게 하는 한 줄`,'이미지와 시놉시스를 구글 비즈에 넣어 짧은 영상을 만들어 봅니다.']
+ ]},
+ {n:'17:00',t:'서로 해 보기 + 피드백',g:'서로의 테스트 주소를 단톡방에 올리고 직접 해 보며 결과를 캡처해 공유합니다. UGC가 생기는 과정을 몸으로 체험합니다.',ps:[
+  {h:'피드백 기준',check:['끝까지 하고 싶었나','결과를 공유하고 싶었나','결과 화면에서 서비스로 이어지나','폼 응답 시트에 결과 유형이 쌓이나','12/8 퍼널로 읽어 보기: 방문 → 테스트 완료 → 공유 → 신청, 단계별 숫자를 적었나']},
+  {box:['3일 정리','브랜드 카드 → 인스타·링크드인 → 네이버·티스토리 → 바이럴 테스트가 하나의 고객 접점 지도로 이어지는지 확인합니다.']}
+ ]}
+]}
+};
+
+const TOOLS=[
+  ['실습 워크시트','A4 인쇄용 15쪽. 날짜·교시별 기입 칸이 허브 순서와 같습니다.','worksheet.html','열기'],
+  ['끼니톡 · 내 냉장고 속 나는 어떤 재료?','유형형 바이럴 테스트. 질문 6개로 재료 4유형, 유형 = 자취 식습관 세그먼트.','test.html','열기'],
+  ['핏루틴 · 나의 작심삼일 지수','점수형 바이럴 테스트. 0~100점이 4단계로 나뉘고, 단계 = 고객 단계(충성·활성·이탈 위험·휴면).','test2.html','열기'],
+  ['모닝컵 · 오늘 기분 색으로 찾는 내 커피','색 고르기형 바이럴 테스트. 색 6번 눌러 원두 4종, 결과 = 구독 상품 추천 기준.','test3.html','열기'],
+  ['인스타 소개글 생성기','이름칸 키워드, 소개글 3줄, 링크 추천. 가게용으로 만든 도구라 B2C 서비스 프로필 참고용으로 씁니다.','bio-generator.html','열기'],
+  ['리치 결과 테스트','티스토리에 넣은 스키마가 검색엔진에 읽히는지 확인합니다.',LINKS['리치 결과 테스트'],'열기 ↗'],
+  ['Vercel 대시보드','배포한 테스트 주소와 배포 상태를 확인합니다.',LINKS['Vercel'],'열기 ↗']
+];
+const OUTS={d28:['브랜드 카드','브랜드의 얼굴 설정','채널 설계 시트','인스타 프로필 4요소 · 9칸 기획','릴스 15초 대본표','내 링크드인 프로필 · 첫 포스트'],
+  d29:['키워드 지도','네이버 블로그 개설','티스토리 개설 · 소개 페이지','체험단 모집 기획서','블로그 작가 지침','초안 1편 (네이버용·티스토리용)'],
+  d30:['테스트 기획지','배포된 테스트 주소','결과 화면 → 폼 연결','다른 접점에 테스트 주소 넣기','홍보 영상 맛보기']};
+
+function where(w){return [].concat(w).map(x=>LINKS[x]?`<a class="where" href="${LINKS[x]}" target="_blank" rel="noopener">${esc(x)} ↗</a>`:`<span class="where">${esc(x)}</span>`).join('')}
+const chk=(key,txt)=>`<label class="chk"><input type="checkbox" data-chk="${key}" ${store.get(key)==='1'?'checked':''}><span>${esc(txt)}</span></label>`;
+function renderDay(id){
+  const d=DAYS[id],b=B();
+  let h=`<h2>${esc(d.title)}</h2><p class="lead">${esc(d.lead)}</p><div class="jump">${d.periods.map((p,i)=>`<a href="#${id}-${i}">${p.n} ${esc(p.t)}</a>`).join('')}</div>`;
+  d.periods.forEach((p,i)=>{
+    h+=`<div class="period" id="${id}-${i}"><div class="ph"><span class="t">${p.n}</span><h3>${esc(p.t)}</h3><p class="g">${esc(p.g)}</p></div>`;
+    let sn=0;
+    p.ps.forEach((it,j)=>{
+      const key=`${id}-${i}-${j}`;
+      if(!Array.isArray(it)){
+        if(it.box){h+=`<div class="box"><b>${esc(it.box[0])}</b><span>${esc(it.box[1])}</span></div>`;return}
+        sn++;
+        h+=`<div class="sub" id="${key}"><h4><i>${String(sn).padStart(2,'0')}</i>${esc(it.h)}</h4>${it.g?`<p class="g">${esc(it.g)}</p>`:''}`;
+        if(it.steps) h+=`<ol class="steps">${it.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`;
+        if(it.table) h+=`<div class="scroll"><table class="tbl"><thead><tr>${it.table[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${it.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        if(it.check) h+=`<div class="checks">${it.check.map((c,k)=>chk(`chk_${key}-${k}`,c)).join('')}</div>`;
+        h+='</div>';return;
+      }
+      const [ttl,w,fn,note]=it,text=fn(b);
+      h+=`<div class="prompt"><div class="top"><span class="ttl">${esc(ttl)}${where(w)}</span><span class="acts"><button class="btn ghost" type="button" data-reset="${key}">원래대로</button><button class="btn" type="button" data-copy="t-${key}">복사</button></span></div><textarea id="t-${key}" aria-label="${esc(ttl)}" spellcheck="false">${esc(text)}</textarea>${note?`<p class="nt">${esc(note)}</p>`:''}</div>`;
+    });
+    h+='</div>';
+  });
+  $('#tab-'+id).innerHTML=h;
+  fit($('#tab-'+id));
+}
+function fit(root){root.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,640)+'px'})}
+function renderAll(){Object.keys(DAYS).forEach(renderDay)}
+
+function renderSvcs(){
+  $('#svcs').innerHTML=SVCS.map(([n,how,when],i)=>`<div class="svc"><span class="n">${String(i+1).padStart(2,'0')}</span><div><div class="nm">${esc(n)}</div><div class="hw">${esc(how)} · ${esc(when)}</div></div><a class="btn ghost" href="${LINKS[n]}" target="_blank" rel="noopener">열기 ↗</a><label><input type="checkbox" data-svc="${esc(n)}" ${store.get('svc_'+n)==='1'?'checked':''}>로그인 완료</label></div>`).join('');
+  prog();
+}
+function prog(){const n=SVCS.filter(([s])=>store.get('svc_'+s)==='1').length;$('#bar').style.width=(n/SVCS.length*100)+'%';$('#count').textContent=`${n} / ${SVCS.length}`}
+function renderTools(){
+  $('#toolcards').innerHTML=TOOLS.map(([n,d,u,l])=>`<div class="tool"><b>${esc(n)}</b><p>${esc(d)}</p><a class="btn ghost" href="${u}" target="_blank" rel="noopener">${l}</a></div>`).join('');
+  $('#outs').innerHTML=Object.entries(OUTS).map(([id,list])=>`<p class="outday">${id.replace('d','12/')}</p><div class="checks">${list.map((x,k)=>chk(`out_${id}_${k}`,x)).join('')}</div>`).join('');
+}
+
+/* tabs */
+const TABS=['start','d28','d29','d30','tools'];
+function pill(){const on=document.querySelector('.seg button[aria-selected=true]'),p=$('.seg .pill');if(!on)return;p.style.width=on.offsetWidth+'px';p.style.transform=`translateX(${on.offsetLeft}px)`}
+function show(id,scroll){
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
+  pill();store.set('hubTab',id);
+  const on=$('#tab-'+id);requestAnimationFrame(()=>fit(on));
+  if(scroll!==false) window.scrollTo({top:0});
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);history.replaceState(null,'','#'+b.dataset.tab)}));
+addEventListener('resize',pill);
+
+/* toast · copy · reset · checks */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
+  if(btn){const o=btn.textContent;btn.textContent='복사됨';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1400)}
+  toast('복사했습니다. AI 대화창에 붙여 넣으세요.');
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]'),r=e.target.closest('[data-reset]');
+  if(c){copy(document.getElementById(c.dataset.copy).value,c)}
+  if(r){const [id,i,j]=r.dataset.reset.split('-'),it=DAYS[id].periods[+i].ps[+j],ta=document.getElementById('t-'+r.dataset.reset);ta.value=it[2](B());fit(ta.parentNode);toast('원래 문구로 되돌렸습니다.')}
+});
+document.addEventListener('change',e=>{
+  const k=e.target.closest('[data-chk]');if(k)store.set(k.dataset.chk,k.checked?'1':'0');
+  const s=e.target.closest('[data-svc]');if(s){store.set('svc_'+s.dataset.svc,s.checked?'1':'0');prog()}
+});
+$('#copyCard').addEventListener('click',e=>copy(card(B()),e.currentTarget));
+
+/* brand card */
+function saveBrand(){const o={};F.forEach(([k])=>o[k]=$('#b-'+k).value);store.set(KEY,JSON.stringify(o))}
+function loadBrand(){try{const o=JSON.parse(store.get(KEY)||'null');if(o)F.forEach(([k])=>{if(typeof o[k]==='string')$('#b-'+k).value=o[k]})}catch(e){}}
+let rt;
+$('#bform').addEventListener('input',()=>{saveBrand();clearTimeout(rt);rt=setTimeout(renderAll,300)});
+$('#bform').addEventListener('submit',e=>e.preventDefault());
+
+/* boot */
+loadBrand();renderAll();renderSvcs();renderTools();
+const H=(location.hash||'').slice(1),base=H.split('-')[0];
+show(TABS.includes(base)?base:(store.get('hubTab')||'start'),false);
+if(H.includes('-'))requestAnimationFrame(()=>{const el=document.getElementById(H);if(el)el.scrollIntoView()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1),b=h.split('-')[0];if(TABS.includes(b)){show(b,false);const el=document.getElementById(h);if(el&&h.includes('-'))el.scrollIntoView()}});
+document.fonts&&document.fonts.ready.then(pill);
+}
+</script>
+</body>
+</html>

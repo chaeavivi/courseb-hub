@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 냉장고 속 나는 어떤 재료?</title>
+<meta name="claude:search" content="질문 6개에 답하면 냉장고 재료 네 가지 유형 중 하나가 나오는 짧은 성향 테스트입니다. 결과 카드, 링크 복사, 다시 하기 버튼이 있고, 마케터 시선으로 보기를 누르면 유형별 고객 세그먼트와 보낼 메시지가 보입니다. 가상 브랜드로 만든 바이럴 테스트 수업 예시이며, 유형 테스트, 심리테스트, 성향 테스트라고도 부릅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff7ef;--ink:#1d1a17;--muted:#6f655c;--line:#eadccd;--tomato:#e8452c;--card:#fff;--num:"Space Grotesk",Pretendard,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding:22px 20px 40px;display:flex;flex-direction:column}
+.brand{display:flex;justify-content:space-between;align-items:center;font:700 14px var(--num)}
+.brand b{color:var(--tomato)}
+.sample{font-size:12px;color:var(--muted);font-weight:500;font-family:Pretendard}
+.view{display:none;flex:1;flex-direction:column}.view.on{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span><b>끼니톡</b> 냉장고 재료 테스트</span><span class="sample">가상 브랜드</span></div>
+
+<style>
+.fridge{margin:28px auto 18px;width:210px;height:270px;border-radius:26px;background:#fff;border:3px solid var(--ink);position:relative;box-shadow:8px 8px 0 var(--ink)}
+.fridge::before{content:"";position:absolute;left:0;right:0;top:92px;border-top:3px solid var(--ink)}
+.fridge .h1,.fridge .h2{position:absolute;right:18px;width:8px;border-radius:4px;background:var(--ink)}
+.fridge .h1{top:30px;height:36px}.fridge .h2{top:116px;height:60px}
+.fridge .it{position:absolute;font-size:0;border:3px solid var(--ink);animation:bob 2.6s ease-in-out infinite}
+.egg{left:26px;top:132px;width:34px;height:44px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:#fff3d6}
+.leek{left:74px;top:118px;width:18px;height:110px;border-radius:9px;background:linear-gradient(#5fb05a 0 45%,#f3f6e9 45%);animation-delay:.3s}
+.tofu{left:104px;top:186px;width:54px;height:38px;border-radius:6px;background:#fffdf8;animation-delay:.6s}
+.kim{left:30px;top:196px;width:48px;height:44px;border-radius:8px 8px 14px 14px;background:#e8452c;animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.start h1{font-size:clamp(30px,8vw,38px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px;text-align:center}
+.start p{margin:0 auto 24px;color:var(--muted);text-align:center;max-width:22em}
+.go{min-height:56px;border:3px solid var(--ink);border-radius:16px;background:var(--tomato);color:#fff;font-weight:800;font-size:18px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.go:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.meta{margin-top:22px;text-align:center;font-size:14px;color:var(--muted)}
+</style>
+  <section class="view start on" id="v-start">
+    <div class="fridge" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="it egg"></i><i class="it leek"></i><i class="it tofu"></i><i class="it kim"></i></div>
+    <h1>내 냉장고 속<br>나는 어떤 재료?</h1>
+    <p>장보기부터 남은 반찬 처리까지, 질문 6개로 알아보는 나의 자취 식습관 유형</p>
+    <button class="go" id="start" type="button">테스트 시작하기</button>
+    <p class="meta">1분 · 질문 6개</p>
+  </section>
+
+<style>
+.bar{height:8px;border-radius:4px;background:var(--line);margin:22px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--tomato);transition:width .35s}
+.qn{font:700 14px var(--num);color:var(--tomato)}
+.q h2{font-size:23px;line-height:1.35;letter-spacing:-.02em;margin:6px 0 20px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:58px;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;transition:background .15s,transform .15s}
+.opts button:hover{background:#ffe9dc}
+.opts button:active{transform:scale(.98)}
+.back{margin-top:16px;align-self:flex-start;border:0;background:none;color:var(--muted);font-size:14px;min-height:44px;padding:0}
+</style>
+  <section class="view q" id="v-q" aria-live="polite">
+    <div class="bar"><i id="bar"></i></div>
+    <span class="qn" id="qn"></span>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">← 이전 질문</button>
+  </section>
+
+<style>
+.res{padding-top:16px}
+.rc{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.rc .top{padding:22px 22px 18px;color:#fff;text-align:center}
+.rc .top small{font-size:14px;opacity:.9}
+.rc .top h2{margin:4px 0 0;font-size:30px;letter-spacing:-.03em;line-height:1.2}
+.rc .ico{width:96px;height:96px;margin:14px auto 0;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.rc .ico i{display:block;border:3px solid var(--ink)}
+.rc .body{padding:18px 22px 20px}
+.rc .line{font-size:18px;font-weight:700;margin:0 0 10px}
+.rc ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.pair b{display:block;font-size:12px;color:var(--muted)}
+.rc .foot{display:flex;justify-content:space-between;padding:10px 22px;border-top:2px dashed var(--line);font:700 13px var(--num)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 10px}
+.acts button{min-height:50px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:700}
+.cta{width:100%;margin-top:4px}
+.perk{text-align:center;font-size:14px;margin:18px 0 12px;text-wrap:balance}
+.perk b{color:var(--tomato)}
+.mk{margin-top:22px;border-top:2px solid var(--ink);padding-top:12px}
+.mk button{border:0;background:none;font-weight:700;min-height:44px;padding:0;color:var(--ink)}
+.mk .in{display:none;font-size:15px}.mk.open .in{display:block}
+.mk table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.mk td,.mk th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.mk th{font-size:12px;color:var(--muted);white-space:nowrap}
+.mk td:first-child{white-space:nowrap}
+.mk tr.me td{background:#ffe9dc;font-weight:600}
+.mk p{color:var(--muted);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+  <section class="view res" id="v-res">
+    <div class="rc" id="card"></div>
+    <div class="acts">
+      <button type="button" id="copy">링크 복사</button>
+      <button type="button" id="again">다시 하기</button>
+    </div>
+    <p class="perk">결과 유형에 맞는 <b>10분 레시피 3개</b>를 출시 알림과 함께 보내 드려요</p>
+    <button class="go cta" type="button" id="cta">출시 알림 신청하기</button>
+    <div class="mk" id="mk">
+      <button type="button" id="mkbtn" aria-expanded="false">마케터 시선으로 보기 ↓</button>
+      <div class="in" id="mkin"></div>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const T={
+  egg:{name:'계란형',color:'#f2a71b',tag:'뭐든 맞춰 주는 만능 기본형',line:'뭘 넣어도 어울리는 당신, 냉장고 속 든든한 기본템',
+    traits:['장보기 목록에 늘 들어가는 재료가 정해져 있음','새로운 레시피보다 익숙한 메뉴를 빠르게','요리 시간은 10분이면 충분'],good:'대파형',bad:'김치형',
+    seg:'습관형 간편식 고객',msg:'매일 쓰는 재료로 만드는 10분 레시피 루틴',shape:'width:38px;height:48px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:#fff3d6'},
+  leek:{name:'대파형',color:'#4f9a4a',tag:'일단 사 두는 쟁여 두기형',line:'마트에서 "많이 주는 쪽"을 고르는 당신, 문제는 반이 남는다는 것',
+    traits:['대용량·1+1을 지나치지 못함','유통기한 지난 재료를 자주 발견','남은 재료 처리법이 늘 고민'],good:'계란형',bad:'두부형',
+    seg:'재료 낭비 고민 고객',msg:'남은 재료를 넣으면 바로 나오는 레시피',shape:'width:20px;height:72px;border-radius:10px;background:linear-gradient(#5fb05a 0 45%,#f3f6e9 45%)'},
+  tofu:{name:'두부형',color:'#9c8a74',tag:'조용히 몸 챙기는 건강형',line:'라면 먹은 다음 날엔 꼭 채소를 찾는 당신',
+    traits:['칼로리와 성분표를 한 번은 봄','배달보다 직접 해 먹는 게 마음 편함','가볍고 담백한 메뉴 선호'],good:'김치형',bad:'대파형',
+    seg:'건강 관리 고객',msg:'영양 균형이 맞는 가벼운 한 끼 추천',shape:'width:54px;height:40px;border-radius:6px;background:#fffdf8'},
+  kim:{name:'김치형',color:'#e8452c',tag:'한 메뉴만 파는 고집형',line:'꽂히면 일주일 내내 같은 메뉴, 그래도 질리지 않는 당신',
+    traits:['최애 메뉴가 확실함','새 메뉴 시도는 친구 추천이 있어야','한 재료로 여러 변주를 즐김'],good:'두부형',bad:'계란형',
+    seg:'최애 메뉴 탐구 고객',msg:'좋아하는 재료 하나로 일주일 변주 레시피',shape:'width:48px;height:46px;border-radius:8px 8px 14px 14px;background:#e8452c'}
+};
+const Q=[
+  ['장 보러 갔을 때 나는?',[['사려던 것만 빠르게 사고 나온다','egg'],['1+1, 대용량에 손이 먼저 간다','leek'],['성분표와 원산지를 한 번 본다','tofu'],['늘 사는 최애 재료부터 담는다','kim']]],
+  ['냉장고 문을 열었는데 먹을 게 애매하다',[['계란 하나로 뭐든 만든다','egg'],['언제 샀는지 모를 재료가 먼저 보인다','leek'],['샐러드 거리부터 찾는다','tofu'],['결국 어제 먹은 걸 또 먹는다','kim']]],
+  ['친구가 새로운 레시피를 공유했다',[['재료가 집에 있으면 해 본다','egg'],['재료부터 잔뜩 사 놓는다','leek'],['칼로리부터 확인한다','tofu'],['내 최애 메뉴에 응용할 수 있나 본다','kim']]],
+  ['남은 반찬, 나의 처리 방법은?',[['다음 끼니에 바로 먹는다','egg'],['냉장고 깊숙이… 잊어버린다','leek'],['소분해서 날짜를 적어 둔다','tofu'],['볶음밥에 다 넣는다','kim']]],
+  ['요리에 쓸 수 있는 시간은?',[['10분, 그 이상은 안 된다','egg'],['주말에 몰아서 한 번에','leek'],['30분은 괜찮다, 제대로 먹고 싶다','tofu'],['좋아하는 메뉴라면 얼마든지','kim']]],
+  ['자취 요리에서 가장 필요한 것은?',[['빠르고 간단한 레시피','egg'],['남은 재료 처리법','leek'],['가볍고 건강한 메뉴','tofu'],['최애 메뉴의 새로운 변주','kim']]]
+];
+const $=s=>document.querySelector(s);
+let i=0,picks=[];
+function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0)}
+function ask(){
+  const [q,opts]=Q[i];
+  $('#bar').style.width=(i/Q.length*100)+'%';
+  $('#qn').textContent=`Q${i+1} / ${Q.length}`;
+  $('#qt').textContent=q;
+  $('#opts').innerHTML='';
+  opts.forEach(([t,k])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{picks[i]=k;i++;i<Q.length?ask():result()};$('#opts').appendChild(b)});
+  $('#back').style.visibility=i?'visible':'hidden';
+}
+function result(){
+  const sc={egg:0,leek:0,tofu:0,kim:0};picks.forEach(k=>sc[k]++);
+  const order=['egg','leek','tofu','kim'];
+  const top=order.reduce((a,k)=>sc[k]>sc[a]?k:a,order[0]);
+  const t=T[top];
+  $('#card').innerHTML=`<div class="top" style="background:${t.color}"><small>나는 냉장고 속</small><h2>${t.name}</h2><small>${t.tag}</small><div class="ico"><i style="${t.shape}"></i></div></div>
+  <div class="body"><p class="line">${t.line}</p><ul>${t.traits.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="pair"><div><b>잘 맞는 재료</b>${t.good}</div><div><b>안 맞는 재료</b>${t.bad}</div></div></div>
+  <div class="foot"><span>끼니톡</span><span>친구는 뭐 나왔어?</span></div>`;
+  $('#mkin').innerHTML=`<table><thead><tr><th>결과 유형</th><th>고객 세그먼트</th><th>보낼 메시지</th></tr></thead><tbody>${order.map(k=>`<tr class="${k===top?'me':''}"><td>${T[k].name}</td><td>${T[k].seg}</td><td>${T[k].msg}</td></tr>`).join('')}</tbody></table>
+  <p>출시 알림 신청 버튼은 실제 수업에서 구글 폼 미리 채운 링크로 연결합니다. 링크의 TYPE 자리에 결과 유형(${t.name})이 들어가 응답 시트에 세그먼트가 쌓입니다. 버튼 위 혜택 문구는 4주차 프로모션 기획에서 가져옵니다.</p>`;
+  $('#bar').style.width='100%';
+  history.replaceState(null,'','#'+top);
+  view('v-res');
+}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
+$('#start').onclick=()=>{i=0;picks=[];ask();view('v-q')};
+$('#back').onclick=()=>{if(i>0){i--;ask()}};
+$('#again').onclick=()=>{history.replaceState(null,'','#');view('v-start')};
+$('#copy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 친구에게 보내 보세요')}catch(e){toast(u)}};
+$('#cta').onclick=()=>toast('가상 브랜드라 실제 신청 폼으로 연결되지 않습니다');
+$('#mkbtn').onclick=()=>{const m=$('#mk');m.classList.toggle('open');$('#mkbtn').setAttribute('aria-expanded',m.classList.contains('open'));$('#mkbtn').textContent=m.classList.contains('open')?'마케터 시선으로 보기 ↑':'마케터 시선으로 보기 ↓'};
+}
+</script>
+</body>
+</html>

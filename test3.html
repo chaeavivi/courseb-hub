@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 기분 색으로 찾는 내 커피</title>
+<meta name="claude:search" content="글 대신 색을 눌러 답하는 질문 6개로 네 가지 커피 원두 유형 중 하나를 찾는 짧은 테스트입니다. 결과 카드에 내가 고른 색 여섯 개가 남고, 마케터 시선으로 보기를 누르면 결과별 고객 세그먼트와 보낼 메시지가 보입니다. 가상 원두 구독 브랜드로 만든 바이럴 테스트 수업 예시이며, 컬러 테스트, 취향 테스트라고도 부릅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f1ea;--ink:#241a15;--muted:#6e6158;--line:#e4d8cb;--tomato:#4b2e22;--card:#fff;--num:"Space Grotesk",Pretendard,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding:22px 20px 40px;display:flex;flex-direction:column}
+.brand{display:flex;justify-content:space-between;align-items:center;font:700 14px var(--num)}
+.brand b{color:var(--tomato)}
+.sample{font-size:12px;color:var(--muted);font-weight:500;font-family:Pretendard}
+.view{display:none;flex:1;flex-direction:column}.view.on{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span><b>모닝컵</b> 커피 취향 테스트</span><span class="sample">가상 브랜드</span></div>
+
+<style>
+.cup{margin:24px auto 18px;width:220px;position:relative;padding-top:56px}
+.mug{width:170px;height:180px;margin-left:10px;border:3px solid var(--ink);border-radius:0 0 40px 40px;overflow:hidden;display:grid;grid-template-rows:repeat(4,1fr);box-shadow:8px 8px 0 var(--ink);position:relative;background:#fff}
+.mug::after{content:"";position:absolute}
+.cup::after{content:"";position:absolute;right:0;top:96px;width:44px;height:72px;border:3px solid var(--ink);border-left:0;border-radius:0 30px 30px 0}
+.mug i{display:block;border-bottom:3px solid var(--ink)}.mug i:last-child{border:0}
+.steam{position:absolute;top:0;left:52px;display:flex;gap:22px}.steam i{width:8px;height:40px;border-radius:4px;background:#d8c9b8;animation:st 2.4s ease-in-out infinite}.steam i:nth-child(2){animation-delay:.4s}.steam i:nth-child(3){animation-delay:.8s}
+@keyframes st{50%{transform:translateY(-8px);opacity:.5}}
+.start h1{font-size:clamp(30px,8vw,38px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px;text-align:center}
+.start p{margin:0 auto 24px;color:var(--muted);text-align:center;max-width:22em}
+.go{min-height:56px;border:3px solid var(--ink);border-radius:16px;background:var(--tomato);color:#fff;font-weight:800;font-size:18px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.go:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.meta{margin-top:22px;text-align:center;font-size:14px;color:var(--muted)}
+</style>
+  <section class="view start on" id="v-start">
+    <div class="cup" aria-hidden="true"><div class="steam"><i></i><i></i><i></i></div><div class="mug"><i style="background:#ff8a80"></i><i style="background:#d7b48a"></i><i style="background:#5a3a2e"></i><i style="background:#f3e6c8"></i></div></div>
+    <h1>오늘 기분 색으로<br>찾는 내 커피</h1>
+    <p>글은 읽지 않아도 돼요. 마음이 가는 색만 6번 누르면 오늘 나에게 맞는 원두를 찾아 드려요</p>
+    <button class="go" id="start" type="button">테스트 시작하기</button>
+    <p class="meta">30초 · 색 고르기 6번</p>
+  </section>
+
+<style>
+.bar{height:8px;border-radius:4px;background:var(--line);margin:22px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--tomato);transition:width .35s}
+.qn{font:700 14px var(--num);color:var(--tomato)}
+.q h2{font-size:23px;line-height:1.35;letter-spacing:-.02em;margin:6px 0 20px}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.opts button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px}
+.opts button i{display:block;height:84px;border-radius:10px;border:2px solid var(--ink)}
+.opts button span{text-align:center;font-weight:600;font-size:15px}
+.opts button{text-align:left;min-height:58px;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;transition:background .15s,transform .15s}
+.opts button:hover{background:#efe5d9}
+.opts button:active{transform:scale(.98)}
+.back{margin-top:16px;align-self:flex-start;border:0;background:none;color:var(--muted);font-size:14px;min-height:44px;padding:0}
+</style>
+  <section class="view q" id="v-q" aria-live="polite">
+    <div class="bar"><i id="bar"></i></div>
+    <span class="qn" id="qn"></span>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">← 이전 질문</button>
+  </section>
+
+<style>
+.res{padding-top:16px}
+.rc{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.rc .top{padding:22px 22px 18px;color:#fff;text-align:center}
+.rc .top small{font-size:14px;opacity:.9}
+.rc .top h2{margin:4px 0 0;font-size:30px;letter-spacing:-.03em;line-height:1.2}
+.rc .ico{width:96px;height:96px;margin:14px auto 0;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.rc .ico i{display:block;border:3px solid var(--ink)}
+.rc .body{padding:18px 22px 20px}
+.rc .line{font-size:18px;font-weight:700;margin:0 0 10px}
+.rc ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.pair b{display:block;font-size:12px;color:var(--muted)}
+.rc .foot{display:flex;justify-content:space-between;padding:10px 22px;border-top:2px dashed var(--line);font:700 13px var(--num)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 10px}
+.acts button{min-height:50px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:700}
+.cta{width:100%;margin-top:4px}
+.perk{text-align:center;font-size:14px;margin:18px 0 12px;text-wrap:balance}
+.perk b{color:var(--tomato)}
+.mk{margin-top:22px;border-top:2px solid var(--ink);padding-top:12px}
+.mk button{border:0;background:none;font-weight:700;min-height:44px;padding:0;color:var(--ink)}
+.mk .in{display:none;font-size:15px}.mk.open .in{display:block}
+.mk table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.mk td,.mk th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.mk th{font-size:12px;color:var(--muted);white-space:nowrap}
+.mk td:first-child{white-space:nowrap}
+.mk tr.me td{background:#efe5d9;font-weight:600}
+.mine{display:flex;justify-content:center;gap:6px;margin:16px 0 4px}.mine i{width:26px;height:26px;border-radius:50%;border:2px solid #fff}
+.mk p{color:var(--muted);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+  <section class="view res" id="v-res">
+    <div class="rc" id="card"></div>
+    <div class="acts">
+      <button type="button" id="copy">링크 복사</button>
+      <button type="button" id="again">다시 하기</button>
+    </div>
+    <p class="perk">첫 구독 고객에게 <b>내 결과 원두 200g</b>을 함께 보내 드려요</p>
+    <button class="go cta" type="button" id="cta">첫 구독 신청하기</button>
+    <div class="mk" id="mk">
+      <button type="button" id="mkbtn" aria-expanded="false">마케터 시선으로 보기 ↓</button>
+      <div class="in" id="mkin"></div>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const T={
+ berry:{name:'산뜻 베리형',color:'#d9534f',bean:'라이트 로스트 · 에티오피아',line:'새로운 맛 앞에서 눈이 반짝이는 사람',traits:['신메뉴는 일단 시켜 봄','과일 향, 꽃 향 커피가 좋음','카페 탐방이 취미'],good:'고소 너티형',seg:'새 맛 탐험 고객',msg:'이달의 싱글 오리진 신상 알림'},
+ nut:{name:'고소 너티형',color:'#b07a45',bean:'미디엄 로스트 · 브라질',line:'매일 마셔도 질리지 않는 맛을 아는 사람',traits:['늘 가는 카페, 늘 시키는 메뉴','산미보다 고소함','하루 두 잔이 기본'],good:'포근 바닐라형',seg:'데일리 구독 고객',msg:'정기 구독 할인과 원두 떨어질 때 알림'},
+ choco:{name:'진한 초콜릿형',color:'#4b2e22',bean:'다크 로스트 · 콜롬비아',line:'커피는 맛보다 출근 연료라는 사람',traits:['아침 첫 잔이 하루를 결정','진하고 쌉쌀한 맛 선호','대용량 텀블러 필수'],good:'산뜻 베리형',seg:'출근길 직장인 고객',msg:'대용량 원두와 아침 배송'},
+ vanilla:{name:'포근 바닐라형',color:'#c9a96e',bean:'디카페인 · 콜롬비아',line:'저녁에도 커피 향을 놓치고 싶지 않은 사람',traits:['오후 3시 이후엔 카페인 조심','라떼처럼 부드러운 맛','커피는 쉬는 시간의 의식'],good:'고소 너티형',seg:'저녁·건강 관리 고객',msg:'디카페인 라인업과 홈카페 레시피'}
+};
+const K=['berry','nut','choco','vanilla'];
+const Q=[
+ ['오늘 아침 기분에 가까운 색은?',[['#ff8a80','설렘','berry'],['#d7b48a','평온','nut'],['#5a3a2e','피곤','choco'],['#f3e6c8','나른','vanilla']]],
+ ['지금 듣고 싶은 노래 분위기는?',[['#e9c46a','잔잔한 어쿠스틱','nut'],['#7b4b94','신나는 신곡','berry'],['#2b2d42','묵직한 비트','choco'],['#f6d6c8','포근한 재즈','vanilla']]],
+ ['주말 오후를 색으로 고른다면?',[['#f7e1d7','늦잠과 브런치','vanilla'],['#3d5a80','할 일 몰아서 처리','choco'],['#ffb4a2','처음 가 보는 동네','berry'],['#b08968','단골 카페에서 독서','nut']]],
+ ['내 책상 위 머그 색은?',[['#3c2f2f','블랙 머그','choco'],['#eae0d5','아이보리 머그','vanilla'],['#c8553d','포인트 컬러 머그','berry'],['#a3826c','우드 톤 머그','nut']]],
+ ['퇴근길 하늘 색은?',[['#ffb5a7','분홍 노을','berry'],['#cdb4db','보랏빛 저녁','vanilla'],['#ddb892','금빛 오후','nut'],['#22223b','이미 깜깜한 밤','choco']]],
+ ['지금 나에게 필요한 것은?',[['#ef476f','새로운 자극','berry'],['#c9ada7','익숙한 편안함','nut'],['#073b4c','버틸 에너지','choco'],['#fff1d0','따뜻한 휴식','vanilla']]]
+];
+const $=s=>document.querySelector(s);
+let i=0,picks=[];
+function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0)}
+function ask(){const [q,o]=Q[i];$('#bar').style.width=(i/Q.length*100)+'%';$('#qn').textContent=`Q${i+1} / ${Q.length}`;$('#qt').textContent=q;$('#opts').innerHTML='';
+ o.forEach(([c,t,k])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i style="background:${c}"></i><span></span>`;b.querySelector('span').textContent=t;b.setAttribute('aria-label',t);b.onclick=()=>{picks[i]=k;i++;i<Q.length?ask():result()};$('#opts').appendChild(b)});$('#back').style.visibility=i?'visible':'hidden'}
+function result(){
+ const sc={};K.forEach(k=>sc[k]=0);picks.forEach(k=>sc[k]++);const top=K.reduce((a,k)=>sc[k]>sc[a]?k:a,K[0]);const t=T[top];
+ const chips=picks.map(k=>`<i style="background:${T[k].color}"></i>`).join('');
+ $('#card').innerHTML=`<div class="top" style="background:${t.color}"><small>오늘 기분 색으로 찾은 내 커피</small><h2>${t.name}</h2><small>${t.bean}</small><div class="mine">${chips}</div></div>
+ <div class="body"><p class="line">${t.line}</p><ul>${t.traits.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pair"><div><b>같이 마시면 좋은 유형</b>${t.good}</div><div><b>추천 원두</b>${t.bean.split(' · ')[1]}</div></div></div>
+ <div class="foot"><span>모닝컵</span><span>친구 커피는 무슨 색?</span></div>`;
+ $('#mkin').innerHTML=`<table><thead><tr><th>결과 원두</th><th>고객 세그먼트</th><th>보낼 메시지</th></tr></thead><tbody>${K.map(k=>`<tr class="${k===top?'me':''}"><td>${T[k].name}</td><td>${T[k].seg}</td><td>${T[k].msg}</td></tr>`).join('')}</tbody></table>
+ <p>색 고르기형은 글을 읽지 않고 눌러서 답하니 완료율이 높고, 결과 카드에 내가 고른 색 6개가 남아 캡처하고 싶어집니다. 마케터에게는 결과 원두가 곧 구독 상품 추천 기준이 됩니다. 첫 구독 버튼은 실제 수업에서 구글 폼 미리 채운 링크로 연결합니다.</p>`;
+ $('#bar').style.width='100%';history.replaceState(null,'','#'+top);view('v-res');
+}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
+$('#start').onclick=()=>{i=0;picks=[];ask();view('v-q')};
+$('#back').onclick=()=>{if(i>0){i--;ask()}};
+$('#again').onclick=()=>{history.replaceState(null,'','#');view('v-start')};
+$('#copy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 친구 커피 색도 확인해 보세요')}catch(e){toast(u)}};
+$('#cta').onclick=()=>toast('가상 브랜드라 실제 신청 폼으로 연결되지 않습니다');
+$('#mkbtn').onclick=()=>{const m=$('#mk');m.classList.toggle('open');const o=m.classList.contains('open');$('#mkbtn').setAttribute('aria-expanded',o);$('#mkbtn').textContent=o?'마케터 시선으로 보기 ↑':'마케터 시선으로 보기 ↓'};
+}
+</script>
+</body>
+</html>
