@@ -391,7 +391,7 @@ periods:[
  {n:'09:00',t:'UGC와 바이럴 테스트',g:'만드는 법은 이미 압니다. 오늘은 "왜 공유될까"와 "결과가 어떤 고객 데이터가 되나"에 집중합니다.',ps:[
   {h:'UGC 3요소',steps:['올릴 거리: 찍고 싶은 결과물','올리는 방법: 해시태그, 계정 태그, 공유 버튼','올릴 이유: 재미, 이벤트, "나도 해 봐"']},
   {h:'공유 장치 4가지',steps:['짧다: 1~3분','결과가 나를 설명한다','결과 카드가 캡처하고 싶게 생겼다','"친구는 뭐 나왔어?"']},
-  {h:'가상 브랜드 테스트 3개 해 보기',table:[['테스트','결과 방식','결과 = 세그먼트'],['끼니톡 · 냉장고 재료','유형형','자취 식습관 4유형'],['핏루틴 · 작심삼일 지수','점수형','충성·활성·이탈 위험·휴면'],['모닝컵 · 기분 색 커피','색 고르기형','구독 상품 추천 기준']]},
+  {h:'가상 브랜드 테스트 3개 해 보기',table:[['테스트','결과 방식','결과 = 세그먼트'],['끼니톡 · 냉장고 재료','유형형','자취 식습관 4유형'],['핏루틴 · 작심삼일 지수','점수형','충성·활성·이탈 위험·휴면'],['모닝컵 · 기분 색 커피','색 고르기형','구독 상품 추천 기준']],links:[['끼니톡 테스트 열기','test.html'],['핏루틴 테스트 열기','test2.html'],['모닝컵 테스트 열기','test3.html']]},
   {box:['마케터의 시선','결과 유형 = 고객 세그먼트. 유형별로 다른 메시지와 혜택을 보낼 수 있습니다.']}
  ]},
  {n:'10:00',t:'테스트 기획',g:'가상 서비스 고객 유형으로 결과 4개를 설계합니다. 부스 행사의 투표·퀴즈·MBTI형으로도 쓸 수 있게.',ps:[
@@ -460,6 +460,7 @@ function renderDay(id){
         h+=`<div class="sub" id="${key}"><h4><i>${String(sn).padStart(2,'0')}</i>${esc(it.h)}</h4>${it.g?`<p class="g">${esc(it.g)}</p>`:''}`;
         if(it.steps) h+=`<ol class="steps">${it.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`;
         if(it.table) h+=`<div class="scroll"><table class="tbl"><thead><tr>${it.table[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${it.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        if(it.links) h+=`<div class="formbar">${it.links.map(([t,u])=>`<a class="btn ghost" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`;
         if(it.check) h+=`<div class="checks">${it.check.map((c,k)=>chk(`chk_${key}-${k}`,c)).join('')}</div>`;
         h+='</div>';return;
       }
