@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>신입 마케터 포트폴리오 예시 (블랙 라임)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 블랙 + 라임. 내용은 portfolio.html 과 같습니다 */
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f4f5ee;--muted:#a3a59a;--line:#2c2d29;--soft:#161714;--red:#c8ff2e;--num:"JetBrains Mono","Noto Sans Mono CJK KR",monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.7 Pretendard,"Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}a{color:inherit;text-underline-offset:4px}p,h1,h2,h3,ul,dl,dd{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sub{color:var(--muted);margin-bottom:20px}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;z-index:20;top:12px;left:50%;transform:translateX(-50%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}.nav.up{transform:translate(-50%,-90px)}
+.nav div{position:relative;display:flex;padding:5px;border-radius:99px;background:#1b1c18f2;border:1px solid #3a3b35}.nav a{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 clamp(12px,3.4vw,20px);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:color .2s}.nav a.on{color:#0a0a0a}
+.nav i{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:var(--red);transition:transform .5s cubic-bezier(.34,1.5,.5,1),width .5s cubic-bezier(.34,1.5,.5,1)}
+.whip{position:relative;overflow:hidden;padding:84px 0 26px}.row{display:flex;width:max-content;will-change:transform;font-weight:900;font-size:clamp(58px,13.5vw,178px);line-height:1.04;letter-spacing:-.055em;white-space:nowrap}.row span{padding-right:.28em}
+.row.b{background:var(--red);color:#0a0a0a;margin:.04em 0}.row.c span:nth-child(even),.row.a span:nth-child(odd){color:transparent;-webkit-text-stroke:2px #f4f5ee}
+.term{margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}.term .t{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 14px/1.4 var(--num);color:var(--muted)}.term .t::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:6px}.term .t b{margin-left:auto;color:var(--red)}
+.term .c{padding:clamp(18px,3.4vw,34px)}.cmd{font:500 clamp(15px,1.8vw,17px)/1.6 var(--num);color:var(--red);min-height:1.6em}.cmd::after{content:"";display:inline-block;width:.6em;height:1.1em;margin-left:3px;vertical-align:-.18em;background:var(--red);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+h1{font-size:clamp(34px,6vw,60px);font-weight:900;letter-spacing:-.045em;line-height:1.14;margin:12px 0 20px}
+.pr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;font-size:16px}.pr dt{color:var(--muted);padding:4px 0}.pr dd{padding:4px 0;display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:1px 10px;border-radius:6px;background:#26271f;font-size:15px}.tag.r{background:var(--red);color:#0a0a0a;font-weight:700}
+.say{margin:22px 0 0;padding-top:20px;border-top:1px dashed #3f4038}.say b{color:var(--red)}
+.go{display:inline-flex;align-items:center;min-height:50px;margin:22px 6px 0 0;padding:0 24px;border-radius:99px;background:var(--red);color:#0a0a0a;font-weight:800;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.6,.5,1)}.go:hover{transform:translateX(6px)}.go.l{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #5b5d52}
+</style>
+<nav class="nav" aria-label="메뉴"><div><i></i><a href="#work" class="on">작업</a><a href="#skill">스킬</a><a href="#me">소개</a><a href="#contact">연락처</a><button type="button" id="snd" aria-pressed="false">소리 끔</button></div></nav>
+<div class="whip" aria-hidden="true"><div class="row a" data-s="-1.5"></div><div class="row b" data-s="2.3"></div><div class="row c" data-s="-3"></div><div class="beam"></div></div>
+<main class="wrap">
+<div class="term"><div class="t">~/haru/portfolio<b>수업용 가상 예시</b></div><div class="c"><p class="cmd" id="cmd">내 포트폴리오 만들어 줘. 휙휙 움직이게</p>
+<h1>자취생의 귀찮음을<br>콘텐츠로 바꾸는 이하루</h1>
+<p class="job"><b>콘텐츠 마케터</b> 신입 지원 중. 첫 줄 카피와 캐러셀, 바이럴 테스트를 만듭니다.</p>
+<p class="say">자취 4년 차에 배달앱을 지웠다가 사흘 만에 다시 깔았습니다. 그때 궁금했습니다. <b>사람은 왜 알면서도 안 할까?</b> 제 콘텐츠는 이 질문에서 시작합니다.</p>
+<a class="go" href="#work">작업 보기</a><a class="go l" href="#contact">연락처</a></div></div>
+<h2 class="lz" id="work">대표 작업</h2><p class="sub">세 작업 모두 수업용 가상 프로젝트입니다. 누르면 레이저가 열어 줍니다.</p>
+<style>
+.w{margin-top:14px;border:1px solid var(--line);border-radius:16px}.w summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 20px;cursor:pointer;list-style:none}.w summary::-webkit-details-marker{display:none}
+.w summary i{font:700 24px/1 var(--num);color:var(--red)}.w summary h3{font-size:20px;letter-spacing:-.02em;line-height:1.35}.w summary p{color:var(--muted);font-size:16px;line-height:1.5}.w summary::after{content:"";width:10px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}.w[open] summary::after{transform:rotate(-135deg)}
+.in{padding:4px 20px 24px}.qa{display:grid;grid-template-columns:104px minmax(0,1fr);border-top:1px solid var(--line)}.qa dt,.qa dd{padding:14px 0;border-bottom:1px solid var(--line)}.qa dt{font-weight:700}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:430px;margin:0 0 20px}.nine span{aspect-ratio:4/5;padding:9%;display:flex;align-items:end;font-weight:800;font-size:clamp(14px,2.3vw,18px);line-height:1.25;letter-spacing:-.03em;background:#fff3ea;color:#231815}.nine .a{background:#e8452c;color:#fff}.nine .b{background:#231815;color:#fff3ea}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.ba div{padding:18px;border-radius:12px;background:var(--soft)}.ba div+div{background:var(--ink);color:var(--bg)}.ba small{display:block;font-size:14px;opacity:.75;margin-bottom:4px}.ba b{font-size:18px;line-height:1.45}
+@media(max-width:560px){.qa{grid-template-columns:minmax(0,1fr)}.qa dt{border:0;padding-bottom:0}.qa dd{padding-top:2px}.ba{grid-template-columns:minmax(0,1fr)}.w summary{padding:16px}.in{padding:4px 16px 20px}}
+</style>
+<details class="w" id="w1" open><summary><span class="pic"><img src="img/pf-kkini.webp" alt=""></span><div><em>인스타 피드</em><h3>끼니톡 인스타 첫 9칸</h3><p>냉장고 재료로 한 끼를 정해 주는 앱</p></div></summary><div class="in">
+<div class="nine" aria-label="인스타그램 첫 9칸 기획"><span class="a">또 배달앱 켰죠?</span><span>계란 2개로 끝낸 저녁</span><span class="b">대파는 왜 늘 남을까</span><span>냉장고 파먹기 3일 차</span><span class="b">나는 어떤 재료?</span><span class="a">설거지 1개 레시피</span><span class="b">월요일엔 이거</span><span class="a">두부 한 모로 세 끼</span><span>오늘 뭐 먹지 끝</span></div>
+<dl class="qa"><dt>문제</dt><dd>자취생은 요리를 못해서가 아니라 메뉴 정하기가 귀찮아서 배달앱을 켭니다.</dd><dt>한 일</dt><dd>공감, 정보, 소개를 세 칸씩 섞어 첫 9칸을 짰습니다. 카피와 디자인을 직접 했습니다.</dd><dt>이유</dt><dd>앱 설명부터 올리면 넘깁니다. “또 배달앱 켰죠?”처럼 찔리는 말로 먼저 멈추게 했습니다.</dd><dt>결과</dt><dd>가상 서비스라 조회수는 없습니다. 대신 같은 반 수강생에게 보여 주고 가장 눈이 간 칸을 고르게 했습니다.</dd><dt>다시 한다면</dt><dd>소개 글을 한 칸으로 줄이고 레시피를 더 넣겠습니다.</dd></dl></div></details>
+<details class="w" id="w2"><summary><span class="pic"><img src="img/pf-fit.webp" alt=""></span><div><em>바이럴 테스트</em><h3>핏루틴 작심삼일 테스트</h3><p>하루 10분 운동을 이어 주는 앱</p></div></summary><div class="in">
+<dl class="qa"><dt>문제</dt><dd>새해 운동 앱 광고는 다 “지금 시작하세요”입니다. 이미 여러 번 포기한 사람에게는 부담만 됩니다.</dd><dt>한 일</dt><dd>질문 6개로 ‘작심삼일 지수’를 알려 주는 테스트를 만들어 인터넷에 올렸습니다.</dd><dt>이유</dt><dd>결과 네 단계를 충성, 활성, 이탈 위험, 휴면 고객에 맞췄습니다. 재미로 해도 어떤 고객인지 나뉩니다.</dd><dt>결과</dt><dd>누구나 눌러 볼 수 있는 주소가 남았습니다. <a href="test2.html">테스트 해 보기</a></dd><dt>다시 한다면</dt><dd>결과 화면에 단계별로 다른 다음 행동을 넣겠습니다.</dd></dl></div></details>
+<details class="w" id="w3"><summary><span class="pic"><img src="img/pf-cup2.webp" alt=""></span><div><em>CRM 메시지</em><h3>모닝컵 취향별 메시지</h3><p>취향에 맞는 원두를 보내 주는 구독</p></div></summary><div class="in">
+<div class="ba"><div><small>고치기 전</small><b>모닝컵 신규 원두 출시! 지금 만나 보세요</b></div><div><small>고친 후</small><b>신맛 싫어하시죠? 고소한 것만 골라 담았어요</b></div></div>
+<dl class="qa"><dt>문제</dt><dd>산미, 바디감 같은 말이 어려워서 원두를 고르다 나갑니다.</dd><dt>한 일</dt><dd>색을 고르면 커피가 나오는 테스트의 결과로 고객을 나누고, 취향마다 보낼 문구를 따로 썼습니다.</dd><dt>이유</dt><dd>같은 신제품 알림도 내 취향 얘기로 시작하면 광고처럼 안 느껴집니다.</dd><dt>결과</dt><dd>아직 보내 본 적은 없습니다. 보낸다면 문구별로 누른 비율부터 비교하겠습니다. <a href="test3.html">테스트 해 보기</a></dd><dt>다시 한다면</dt><dd>첫 구매 전과 후의 문구를 나누겠습니다.</dd></dl></div></details>
+
+<style>
+.can{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.can li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.can li::before{content:"";width:20px;height:20px;margin-top:5px;border-radius:5px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 10.5 3.4 3.4L15 7'/%3E%3C/svg%3E")}.can span{color:var(--muted);display:block;font-size:16px}
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ct div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}.ct small{display:block;color:var(--muted);font-size:14px}.ct b{overflow-wrap:anywhere}
+footer{margin:64px 0 70px;padding:18px 20px;border-radius:12px;background:var(--soft);font-size:16px}
+@media(max-width:640px){.can,.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2 class="lz" id="skill">할 줄 아는 것</h2><p class="sub">도구 이름 옆에 그걸로 만든 것을 적었습니다.</p>
+<ul class="sk"><li><b>Canva</b><span>끼니톡 피드 9칸, 캐러셀 8장</span></li><li><b>Claude, ChatGPT</b><span>카피 초안 10개 뽑고 직접 고르기</span></li><li><b>GitHub</b><span>바이럴 테스트 배포, 협업 피드백</span></li><li><b>노션</b><span>콘텐츠 일정표, 이 포트폴리오의 초안</span></li></ul>
+<h2 class="lz" id="me">소개</h2><p style="margin-top:14px;max-width:36em">편의점에서 1년 반 일했습니다. 똑같은 삼각김밥도 “점심 전에 다 나가요”라고 적어 두면 먼저 집어 갔습니다. 문장 하나로 손이 움직이는 게 신기해서 마케팅을 배우기 시작했습니다.</p><p style="margin-top:12px;max-width:36em"><b>찾는 일:</b> 사람들이 자주 미루는 일을 돕는 서비스의 콘텐츠 마케터</p>
+<h2 class="lz" id="contact">연락처</h2><p class="mail">haru@example.com</p><p class="sub">링크드인: 내 프로필 주소 / 블로그: 내 블로그 주소</p>
+<footer><b>이 페이지는 수업용 예시입니다.</b> 이하루는 실제 인물이 아니고 끼니톡, 핏루틴, 모닝컵도 가상 브랜드입니다. 구조만 가져가고 내용은 내 이야기로 채워 주세요.</footer>
+<style>
+h2{font-size:clamp(34px,6vw,60px);font-weight:900;letter-spacing:-.045em;line-height:1.1;margin:clamp(72px,10vw,120px) 0 8px}
+.vw [aria-pressed=true]{background:var(--red);color:#0a0a0a}.gal a{background:var(--soft);transition:transform .35s cubic-bezier(.34,1.6,.5,1),border-color .2s}
+.gal a:hover{transform:translateY(-8px) rotate(-1.2deg);border-color:var(--red)}
+.w{background:var(--soft)}.w[open]{border-color:var(--red)}.w summary::after{border-color:var(--red)}.w summary h3{font-size:22px;font-weight:800}.qa a{color:var(--red);font-weight:700}
+.ba div{background:#26271f}.ba div+div{background:var(--red);color:#0a0a0a}
+.can li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230a0a0a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 10.5 3.4 3.4L15 7'/%3E%3C/svg%3E")}
+.ct div{background:var(--soft)}footer{border:1px dashed #3f4038}footer b{color:var(--red)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.job{font-size:clamp(18px,2.2vw,22px)}.job b{padding:2px 12px;margin-right:6px;background:var(--red);color:#0a0a0a}
+.w{border:0;border-top:1px solid #3a3b35;border-radius:0;background:none;margin:0;position:relative}.w:last-of-type{border-bottom:1px solid #3a3b35}
+.w::before,.lz::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:linear-gradient(90deg,#c8ff2e00,#c8ff2e 70%,#fff);box-shadow:0 0 18px 2px #c8ff2e;transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.w[open]::before{animation:lz .75s cubic-bezier(.6,0,.2,1) forwards}.lz{position:relative;padding-top:22px;border:0}.lz.hit::before{animation:lz 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes lz{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.35}}
+.w summary{grid-template-columns:clamp(96px,22vw,230px) minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);padding:22px 6px;transition:padding .35s cubic-bezier(.34,1.5,.5,1)}.w summary:hover{padding-left:22px}.w summary:hover h3{color:var(--red)}
+.pic{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.w summary em{font:700 15px/1.4 var(--num);color:var(--red)}.w summary h3{font-size:clamp(23px,4vw,42px);font-weight:900;letter-spacing:-.045em;line-height:1.15;margin:6px 0 8px;transition:color .2s}
+.w[open] .in{animation:cut .6s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes cut{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.in{padding:8px 6px 40px}.qa{border-color:#2c2d29}.sk li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:16px 0;border-top:1px solid #3a3b35}.sk b{font-size:clamp(28px,5vw,54px);font-weight:900;letter-spacing:-.045em;line-height:1.1;transition:transform .35s cubic-bezier(.34,1.6,.5,1),color .2s}.sk li:hover b{transform:translateX(16px);color:var(--red)}.sk span{color:var(--muted)}
+.mail{font-size:clamp(30px,7.4vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1.15;margin:14px 0 10px;overflow-wrap:anywhere}
+@media(max-width:600px){.sk li{grid-template-columns:minmax(0,1fr)}}
+/* 훑고 지나가는 레이저 */
+.beam{position:absolute;z-index:2;top:0;bottom:0;left:0;width:3px;background:#fff;box-shadow:0 0 14px 4px #c8ff2e,0 0 60px 14px #c8ff2e80;will-change:transform;pointer-events:none}.beam::before{content:"";position:absolute;top:0;bottom:0;right:3px;width:34vw;background:linear-gradient(90deg,#c8ff2e00,#c8ff2e42)}.beam.back::before{right:auto;left:3px;transform:scaleX(-1)}
+.shot{position:fixed;z-index:96;left:0;height:3px;width:100vw;margin-top:-1px;pointer-events:none;background:#fff;box-shadow:0 0 16px 4px #c8ff2e,0 0 50px 10px #c8ff2e80}
+.nav button{position:relative;z-index:1;min-height:44px;padding:0 14px;border:0;background:none;color:var(--muted);font:700 15px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}.nav button[aria-pressed=true]{color:var(--red)}
+</style>
+</main>
+<script>
+/* 윙: 소리를 켰을 때만 납니다 */
+let ac=null,zing=null;
+document.getElementById('snd').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'소리 켬':'소리 끔';if(!on){zing=null;return}
+ac||=new (window.AudioContext||window.webkitAudioContext)();ac.resume();zing=(d,g)=>{const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),v=ac.createGain();o.type='sawtooth';o2.type='sawtooth';for(const [x,k]of[[o,1],[o2,1.012]]){x.frequency.setValueAtTime(70*k,t);x.frequency.exponentialRampToValueAtTime(210*k,t+d*.45);x.frequency.exponentialRampToValueAtTime(90*k,t+d);x.connect(f)}
+f.type='lowpass';f.Q.value=7;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(1700,t+d*.45);f.frequency.exponentialRampToValueAtTime(240,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.09*g,t+d*.2);v.gain.exponentialRampToValueAtTime(.0001,t+d);f.connect(v).connect(ac.destination);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d)};zing(1,1)};
+</script>
+<script>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,T=[['이하루','콘텐츠 마케터'],['귀찮음을 콘텐츠로','또 배달앱 켰죠?'],['끼니톡','핏루틴','모닝컵']];
+const R=[...document.querySelectorAll('.row')].map((e,i)=>{const one=T[i].map(t=>`<span>${t}</span>`).join('');e.innerHTML=one.repeat(8);return{e,s:+e.dataset.s,x:0,w:1}});
+const size=()=>R.forEach(r=>r.w=r.e.scrollWidth/8*2);size();addEventListener('resize',size);document.fonts?.ready.then(size);
+/* 스크롤하거나 마우스를 움직이면 속도가 확 붙었다가 천천히 돌아옵니다 */
+let v=calm?0:14,ly=scrollY,lx=null,lt=0,seen=true;
+const io=new IntersectionObserver(a=>seen=a[0].isIntersecting);io.observe(document.querySelector('.whip'));
+const step=t=>{const d=Math.min((t-lt)/16.7,3);lt=t;if(seen){v+=(1-v)*.045*d;R.forEach(r=>{r.x=((r.x+r.s*v*d)%r.w-r.w)%r.w;r.e.style.transform=`translateX(${r.x}px) skewX(${Math.max(-16,Math.min(16,-r.s*(v-1)*.7))}deg)`})}requestAnimationFrame(step)};
+if(!calm){requestAnimationFrame(step);document.querySelector('.whip').addEventListener('pointermove',e=>{if(lx!==null)v=Math.min(16,v+Math.abs(e.clientX-lx)*.03);lx=e.clientX})}
+const beam=document.querySelector('.beam');
+if(calm)beam.remove();else{let t0=0,last=0;const sweep=t=>{t0||=t;const p=((t-t0)%5200)/2600,k=p<1?p:2-p,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;if(seen){beam.style.transform=`translateX(${e*(innerWidth-3)}px)`;const bk=p>=1;if(bk!==last){last=bk;beam.classList.toggle('back',bk);zing?.(.9,.4)}}requestAnimationFrame(sweep)};requestAnimationFrame(sweep)}
+const hs=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('hit');hs.unobserve(x.target)}}),{rootMargin:'0px 0px -18% 0px'});document.querySelectorAll('.lz').forEach(h=>hs.observe(h));
+/* 메뉴: 내리면 휙 숨고 올리면 휙 나옵니다 */
+const nav=document.querySelector('.nav'),pill=nav.querySelector('i'),A=[...nav.querySelectorAll('a')];
+const on=a=>{A.forEach(x=>x.classList.toggle('on',x===a));pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft}px)`};
+const now=()=>on(A.findLast(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.5)||A[0]);
+addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;if(!calm)v=Math.min(16,v+Math.abs(d)*.05);if(Math.abs(d)>4)nav.classList.toggle('up',d>0&&scrollY>300);now()},{passive:true});
+A.forEach(a=>a.onpointerenter=()=>on(a));nav.onpointerleave=now;nav.addEventListener('focusin',()=>nav.classList.remove('up'));now();document.fonts?.ready.then(now);
+if(!calm){const c=document.getElementById('cmd'),s=c.textContent;let i=0;c.setAttribute('aria-label',s);c.textContent='';const k=setInterval(()=>{c.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(k)},55)}
+}</script>
+<script>{
+const op=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.matches('details')){d.open=true;d.scrollIntoView()}};
+addEventListener('hashchange',op);op();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#w"]');if(a){const d=document.querySelector(a.getAttribute('href'));if(d&&d.matches('details'))d.open=true}
+});
+}</script>
+<style>
+/* 크롬 커서와 금속판 토스트 */
+.cur{display:none}
+@media(hover:hover) and (pointer:fine){html.fx,html.fx *{cursor:none!important}html.fx .cur{display:block;position:fixed;left:0;top:0;z-index:99;pointer-events:none;will-change:transform}
+.ball{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 0 7%,#fff0 22%),radial-gradient(circle at 68% 82%,#c8ff2e9e,#c8ff2e00 34%),linear-gradient(170deg,#fdfefb 4%,#aeb3ad 26%,#3a3d3b 46%,#101211 52%,#8d938c 60%,#eef1ea 78%,#868b85 100%);box-shadow:inset 0 0 0 1px #ffffff8c,0 8px 22px #000a}
+.ball.ring{-webkit-mask:radial-gradient(circle,#0000 0 60%,#000 61%);mask:radial-gradient(circle,#0000 0 60%,#000 61%)}
+.dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 0 2px #0a0a0a}}
+.bit{position:fixed;left:0;top:0;z-index:98;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);background:linear-gradient(135deg,#fff,#9da39b 45%,#fff 60%,#6d726c)}
+#toast{position:fixed;z-index:97;left:50%;bottom:28px;max-width:calc(100vw - 32px);padding:15px 26px;border-radius:14px;overflow:hidden;color:#111310;font-weight:800;font-size:17px;line-height:1.4;letter-spacing:-.02em;pointer-events:none;opacity:0;transform:translate(-50%,120px) rotate(-3deg) scale(.9);transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s;background:repeating-linear-gradient(90deg,#ffffff24 0 1px,#0000000a 1px 3px),linear-gradient(176deg,#fbfcf8,#d3d8d0 34%,#b2b8af 50%,#e0e4dc 64%,#f6f8f2);box-shadow:inset 0 1.5px 0 #fff,inset 0 -1.5px 0 #6a6f68,inset 0 0 0 1px #ffffff80,0 18px 44px #000c}
+#toast::after{content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-20deg);background:linear-gradient(90deg,#fff0,#fffffff0,#fff0)}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.show::after{transform:translateX(120%) skewX(-20deg);transition:transform .8s .12s ease-out}
+</style>
+<div class="cur ball" aria-hidden="true"></div><div class="cur dot" aria-hidden="true"></div><div id="toast" role="status"></div>
+<script>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ball=document.querySelector('.ball'),dot=document.querySelector('.dot'),toast=document.getElementById('toast');
+/* 토스트 문구: 아무 데나 눌렀을 때 차례로 나옵니다 */
+const SAY=['지금 CTR 1 올랐습니다','눌러 봤네요? 벌써 관심 고객','이 클릭, 전환으로 칠게요','또 눌렀죠? 재방문 고객 확정','여기까지 왔으면 면접 보시죠'];
+let n=0,tt,mx=0,my=0,bx=0,by=0,vx=0,vy=0,big=1,press=1,run=false;
+const say=m=>{clearTimeout(tt);toast.classList.remove('show');void toast.offsetWidth;toast.textContent=m;toast.classList.add('show');tt=setTimeout(()=>toast.classList.remove('show'),1700)};
+const loop=()=>{const ox=bx,oy=by;vx=(vx+(mx-bx)*.16)*.68;vy=(vy+(my-by)*.16)*.68;bx+=vx;by+=vy;const sp=Math.min(Math.hypot(vx,vy)/46,.55),an=Math.atan2(vy,vx);press+=(1-press)*.16;
+ball.style.transform=`translate(${bx}px,${by}px) rotate(${an}rad) scale(${(1+sp)*big*press},${(1-sp*.55)*big*press}) rotate(${-an}rad)`;
+if(Math.abs(bx-ox)+Math.abs(by-oy)+Math.abs(1-press)+Math.abs(mx-bx)>.05)requestAnimationFrame(loop);else run=false};
+const go=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm)return;mx=e.clientX;my=e.clientY;if(!document.documentElement.classList.contains('fx')){document.documentElement.classList.add('fx');bx=mx;by=my}
+dot.style.transform=`translate(${mx}px,${my}px)`;const hot=!!e.target.closest?.('a,button,summary');big=hot?1.5:1;ball.classList.toggle('ring',hot);go()});
+document.documentElement.addEventListener('pointerleave',()=>document.documentElement.classList.remove('fx'));
+const burst=(x,y)=>{for(let i=0;i<9;i++){const b=document.createElement('i'),a=i/9*6.283+Math.random()*.5,r=50+Math.random()*60;b.className='bit';document.body.append(b);
+b.animate([{transform:`translate(${x}px,${y}px) scale(1.5)`,opacity:1},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r+26}px) rotate(${200+i*40}deg) scale(0)`,opacity:1}],{duration:620,easing:'cubic-bezier(.15,.8,.3,1)'}).onfinish=()=>b.remove()}const l=document.createElement('i');l.className='shot';l.style.top=y+'px';l.style.transformOrigin=x+'px 50%';document.body.append(l);l.animate([{transform:'scaleX(0)',opacity:1},{transform:'scaleX(1)',opacity:1,offset:.45},{transform:'scaleX(1) scaleY(.1)',opacity:0}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)'}).onfinish=()=>l.remove();zing?.(.5,1)};
+addEventListener('click',e=>{const t=e.target;if(!e.detail&&!t.closest('a,button,summary'))return;if(e.detail&&!calm){burst(e.clientX,e.clientY);press=.55;go()}
+const a=t.closest('a'),d=t.closest('summary');
+if(d)say(d.parentElement.open?'철컥. 닫았습니다':'철컥. 열었습니다');else if(t.closest('#snd'))say(t.closest('#snd').textContent==='소리 켬'?'위이잉. 소리 켰습니다':'조용히 할게요');
+else if(a&&a.hash)say('휙. '+a.textContent.trim()+' 도착');else if(a)say('테스트로 넘어갑니다');else say(SAY[n++%SAY.length])});
+}</script>
+</body></html>
