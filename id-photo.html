@@ -103,7 +103,7 @@
             <p class="text-xs font-bold text-indigo-300 mb-1 flex items-center gap-1.5">
                 <i class="fa-solid fa-sliders text-[11px]"></i>분위기 옵션 (선택)
             </p>
-            <p class="text-gray-500 text-xs mb-3">고르면 모든 프롬프트 맨 끝에 한 줄이 자동으로 추가됩니다.</p>
+            <p class="text-gray-500 text-xs mb-3">고르면 증명사진 프롬프트 맨 끝에 한 줄이 자동으로 추가됩니다.</p>
             <div id="tone-group" class="flex flex-wrap gap-2">
                 <button data-tone="none" class="tone-btn text-xs font-bold px-3 py-2 rounded-lg border transition-colors">
                     <i class="fa-solid fa-minus mr-1"></i>기본
@@ -743,6 +743,45 @@ professional studio portrait photography.
 과도한 미백,
 가짜 로고,
 워터마크.`
+            },
+            {
+                num: "⑨", icon: "fa-face-smile", tag: "재미 · 캐릭터", noTone: true,
+                name: "손가락에 매달린 미니 인형",
+                desc: "내 사진을 닮은 작은 3D 인형이 손가락에 매달려 있는 그림입니다. 증명사진에 쓴 사진을 그대로 올리면 됩니다.",
+                body:
+`첨부한 인물 사진을 바탕으로, 사람의 손가락에 두 팔로 꼭 매달려 있는 아주 작은 3D 캐릭터 인형을 만들어줘.
+
+[가장 중요한 장면]
+화면 위쪽에서 사람의 검지손가락 하나가 가로로 뻗어 있고, 사진 속 인물을 닮은 손가락 크기의 미니 캐릭터가 그 손가락을 두 팔로 꼭 끌어안고 아래로 매달려 있어.
+작은 두 손으로 손가락을 붙잡고, 얼굴은 손가락 아래로 온전히 보이게 해줘. 몸통과 짧은 다리는 공중에 떠 있고, 무릎을 살짝 구부려 발끝이 오므라든 사랑스러운 자세로 표현해줘.
+손가락과 캐릭터의 크기 차이가 분명하게 보여야 해.
+
+[귀여운 캐릭터 비율]
+* 머리가 크고 몸이 아주 작은 약 2등신 미니 인형.
+* 동글동글한 얼굴, 통통한 볼, 짧고 포동포동한 팔다리, 작고 둥근 손발.
+* 맑고 반짝이는 눈과 은은한 볼 홍조, 즐겁고 사랑스러운 미소.
+* 손가락에 꼭 매달린 채 카메라를 바라보는 표정.
+* 부드럽고 보송한 무광 재질의 고급 3D 애니메이션 캐릭터 스타일.
+* 얼굴부터 옷과 신발까지 같은 귀여운 3D 조형으로 통일해줘.
+
+[사진 속 인물 반영]
+사진 속 얼굴형, 눈매, 미소의 특징을 귀엽게 단순화해서 닮은 인상을 살려줘.
+헤어스타일, 가르마, 머리 길이와 머리색은 유지해줘.
+사진 속 의상의 색상과 주요 디자인을 작은 인형 옷으로 표현해줘.
+사진에 하의와 신발이 없다면 상의와 어울리는 단정하고 귀여운 디자인으로 완성해줘.
+
+[구도와 마감]
+손가락과 매달린 캐릭터가 중심인 클로즈업 이미지로 만들어줘.
+캐릭터의 정수리부터 발끝까지 모두 보이고, 주변에 적당한 여백이 있게 해줘.
+사람의 손가락은 자연스러운 피부 질감으로, 캐릭터는 부드러운 3D 인형 질감으로 표현해 크기와 재질의 대비를 살려줘.
+배경은 밝은 파스텔 크림색, 조명은 따뜻하고 부드럽게 해줘.
+손가락을 붙잡은 손과 팔의 연결이 자연스럽고, 손가락이 얼굴을 가리지 않게 해줘.
+바닥에 서 있는 피규어가 아니라, 반드시 사람의 손가락을 두 팔로 꼭 붙잡고 공중에 매달려 있는 모습이어야 해.
+고리, 줄, 키링 부품, 받침대, 글자, 로고는 넣지 말아줘.
+최종 결과는 1:1 정사각형 고해상도 이미지 1장으로 완성해줘.
+
+사람의 손이 화면 한쪽 가장자리에서 살짝 들어오고, 검지손가락은 끝부분 한두 마디만 짧게 보여줘. 손가락이 화면을 가로지르거나 길게 늘어나지 않게 해줘.
+작은 캐릭터가 손끝 가까이에 두 팔로 꼭 매달려 있게 해줘. 손가락은 자연스러운 굵기와 비율을 유지하고, 화면의 중심은 귀여운 인형이 되도록 해줘. 인형의 얼굴과 전신은 가리지 말아줘.`
             }
         ];
 
@@ -755,13 +794,13 @@ professional studio portrait photography.
 
         function fullText(p) {
             const line = TONES[currentTone].line;
-            return line ? p.body + "\n\n" + line : p.body;
+            return line && !p.noTone ? p.body + "\n\n" + line : p.body;
         }
 
         const wrap = document.getElementById("cards");
 
         wrap.innerHTML = PROMPTS.map((p, i) => `
-            <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden">
+            <div ${p.noTone ? 'id="mini"' : ''} class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden">
                 <!-- 카드 헤더 -->
                 <div class="flex items-center gap-3 p-4 md:p-5 pb-3 border-b border-slate-700/60">
                     <div class="shrink-0 w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
@@ -827,6 +866,10 @@ professional studio portrait photography.
         });
 
         paintTone();
+        if (location.hash === "#mini") {
+            const go = () => document.getElementById("mini").scrollIntoView();
+            go(); window.addEventListener("load", () => setTimeout(go, 400));
+        }
 
         // ================= 접기 / 펼치기 =================
         wrap.addEventListener("click", (e) => {
