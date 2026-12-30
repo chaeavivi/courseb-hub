@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 서비스에 맞는 마케팅 심리 찾기</title>
+<meta name="description" content="질문 6개로 먼저 써 볼 심리를 골라 드려요. 1분이면 끝나요.">
+<meta property="og:title" content="내 서비스에 맞는 마케팅 심리 찾기">
+<meta property="og:description" content="질문 6개로 먼저 써 볼 심리를 골라 드려요. 1분이면 끝나요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{--white:#FFFFFF;--black:#111111;--red:#E3262B;--gray:#F4F4F2;--line:4px solid var(--black)}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--black);font:400 17px/1.6 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.app{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column}
+.pad{padding:24px 20px}
+h1,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.12}
+:focus{outline:none}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+h2:focus-visible{outline:none}
+
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 16px;border:3px solid var(--black);background:var(--white);color:var(--black);font:700 18px/1.4 "Noto Sans KR",sans-serif;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-red{background:var(--red);border-color:var(--red);color:var(--white)}
+input{display:block;width:100%;min-height:56px;padding:12px 14px;border:3px solid var(--black);background:var(--white);color:var(--black);font:400 17px/1.4 "Noto Sans KR",sans-serif;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#6B6B6B;opacity:1}
+label,.label{display:block;font-weight:700}
+.msg{min-height:28px;margin-top:8px;font-weight:700;color:var(--red)}
+
+/* 시작 */
+.start-top{flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-top:20px solid var(--red);border-bottom:var(--line);padding-top:24px;padding-bottom:20px}
+.start-top h1{font-size:clamp(48px,15.5vw,74px)}
+.start-top p{margin-top:16px;font-size:18px}
+.start-form{padding-top:18px}
+.start-form input{margin:10px 0 8px}
+.start-form button{margin-top:20px}
+
+/* 질문 */
+.bar{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:var(--line)}
+.steps{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.steps i{height:10px;background:var(--gray);border:2px solid var(--black)}
+.steps i.on{background:var(--black)}
+.count{font:700 20px/1 "Space Grotesk",sans-serif}
+.qhead{padding:16px 20px 24px}
+.qnum{font:700 132px/.9 "Space Grotesk",sans-serif;color:var(--red);letter-spacing:-.05em;margin-left:-6px}
+.qhead h2{margin-top:12px;font-size:25px;line-height:1.38}
+.opts{list-style:none;border-top:var(--line)}
+.opts li{border-bottom:2px solid var(--black)}
+.opts button{justify-content:flex-start;min-height:68px;padding:14px 20px;border:0;font-weight:400;text-align:left}
+.opts button[aria-pressed=true]{background:var(--black);color:var(--white);font-weight:700}
+.opts button:focus-visible{outline-offset:-6px}
+@media(hover:hover){.opts button:not([aria-pressed=true]):hover{background:var(--gray)}}
+.back{margin-top:auto}
+
+/* 결과 */
+.hero{border-top:20px solid var(--red);border-bottom:var(--line);padding:32px 20px 36px}
+.hero .for{font-size:19px;font-weight:700;line-height:1.45}
+.hero h2{margin:20px 0 24px;font-size:clamp(58px,18.5vw,88px)}
+.hero .mean{padding-top:18px;border-top:var(--line);font-size:20px;line-height:1.55}
+.warn{margin-top:18px;padding:14px 16px;border:3px solid var(--red);font-weight:700}
+.sec{padding:28px 20px;border-bottom:var(--line)}
+.sec h3{margin-bottom:16px;font-size:21px;line-height:1.4}
+.compare{border:3px solid var(--black)}
+.compare>div{padding:16px}
+.compare .before{background:var(--gray);border-bottom:3px solid var(--black)}
+.compare .after p{font-size:21px;font-weight:700;line-height:1.5}
+.compare .after .label{color:var(--red)}
+.try label{margin-bottom:14px;font-size:21px;line-height:1.45}
+.try button{margin-top:12px}
+.next{padding:0}
+.next>button{display:block;padding:24px 20px;border:0;text-align:left;font-weight:400;font-size:17px;line-height:1.6}
+.next>button:focus-visible{outline-offset:-6px}
+.next .label{font-weight:700}
+.next .big{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:38px}
+.next .big i{flex:none;position:relative;width:26px;height:26px}
+.next .big i::before,.next .big i::after{content:"";position:absolute;left:0;top:11px;width:26px;height:5px;background:var(--red)}
+.next .big i::after{transform:rotate(90deg)}
+.next [aria-expanded=true] .big i::after{display:none}
+.more{padding:0 20px 28px}
+.more .label{margin-bottom:4px}
+.more .block{margin-top:20px}
+.over{background:var(--gray)}
+.over h3{color:var(--red)}
+.acts{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair button{padding:12px 6px}
+.note{margin-top:20px;font-size:14px;line-height:1.7}
+footer{padding:18px 20px;border-top:var(--line);font:700 15px/1.4 "Space Grotesk",sans-serif;letter-spacing:.06em}
+.result+footer{border-top:0}
+</style>
+</head>
+<body>
+<div class="app">
+<main>
+  <section class="screen" id="start">
+    <div class="pad start-top">
+      <h1 id="startTitle" tabindex="-1">내 서비스에<br>맞는<br>마케팅 심리<br>찾기</h1>
+      <p>질문 6개로 먼저 써 볼 심리를 골라 드려요.<br>1분이면 끝나요.</p>
+    </div>
+    <form class="pad start-form" id="startForm" autocomplete="off">
+      <label for="service">서비스 이름 (안 적어도 돼요)</label>
+      <input id="service" type="text" maxlength="30" autocomplete="off" enterkeyhint="go">
+      <p>적은 내용은 저장하거나 보내지 않아요.</p>
+      <button class="btn-red" type="submit">시작하기</button>
+    </form>
+  </section>
+
+  <section class="screen" id="quiz" hidden>
+    <div class="bar">
+      <div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="qhead">
+      <div class="qnum" id="qnum" aria-hidden="true"></div>
+      <h2 id="qtext" tabindex="-1"></h2>
+    </div>
+    <ul class="opts" id="opts"></ul>
+    <div class="pad back"><button type="button" id="prev">이전</button></div>
+  </section>
+
+  <section class="screen result" id="result" hidden>
+    <div class="hero">
+      <p class="for"><span id="rService"></span>에<br>먼저 써 볼 심리</p>
+      <h2 class="big" id="rName" tabindex="-1"></h2>
+      <p class="mean" id="rMean"></p>
+      <p class="warn" id="rWarn" hidden></p>
+    </div>
+    <div class="sec">
+      <h3>카피 전후 비교</h3>
+      <div class="compare">
+        <div class="before"><span class="label">그냥 쓴 카피</span><p id="rBefore"></p></div>
+        <div class="after"><span class="label">심리를 넣은 카피</span><p id="rAfter"></p></div>
+      </div>
+    </div>
+    <div class="sec try">
+      <label for="copy" id="rAsk"></label>
+      <input id="copy" type="text" autocomplete="off" placeholder="내 카피 한 줄 쓰기">
+      <button class="btn-black" type="button" id="copyBtn">내 카피 복사</button>
+      <p class="msg" id="copyMsg" role="status"></p>
+    </div>
+    <div class="sec next">
+      <button type="button" id="nextBtn" aria-expanded="false" aria-controls="more">
+        <span class="label">그다음 써 볼 심리</span>
+        <span class="big"><span id="nName"></span><i aria-hidden="true"></i></span>
+        <span id="nMean"></span>
+      </button>
+      <div class="more" id="more" hidden>
+        <p class="warn" id="nWarn" hidden></p>
+        <div class="compare block">
+          <div class="before"><span class="label">그냥 쓴 카피</span><p id="nBefore"></p></div>
+          <div class="after"><span class="label">심리를 넣은 카피</span><p id="nAfter"></p></div>
+        </div>
+        <div class="block"><span class="label">써 보기 질문</span><p id="nAsk"></p></div>
+        <div class="block"><span class="label">선 넘는 예 (<span id="nTag"></span>)</span><p id="nOver"></p></div>
+      </div>
+    </div>
+    <div class="sec over">
+      <h3>선 넘는 예 (<span id="rTag"></span>)</h3>
+      <p id="rOver"></p>
+    </div>
+    <div class="pad">
+      <div class="acts">
+        <div class="pair">
+          <button type="button" id="linkBtn">링크 복사</button>
+          <button type="button" id="again">다시 하기</button>
+        </div>
+        <p class="msg" id="linkMsg" role="status" hidden></p>
+        <a class="btn btn-red" id="sheet" href="https://chatter-basilisk-2d2.notion.site/mp" target="_blank" rel="noopener noreferrer">워크시트 열기</a>
+      </div>
+      <p class="note">수업용으로 만든 테스트예요.<br>결과는 정답이 아니라<br>먼저 시험해 볼 것을 고르는 추천이에요.<br>카피 속 숫자는 예시니 내 진짜 숫자로 바꿔 쓰세요.</p>
+    </div>
+  </section>
+</main>
+<footer>COLOR BRAND LAB</footer>
+</div>
+
+<script>
+"use strict";
+/* 문구 속 | 는 줄바꿈 자리예요. */
+const RESULTS = [
+  {name:"현재 편향", mean:"나중의 큰 이득보다|지금의 작은 이득이|더 크게 느껴져요.",
+   before:"3개월 뒤|달라진 체형을 만나 보세요", after:"오늘 10분,|어깨부터 가벼워지게",
+   ask:"내 상품을 산 첫날,|고객이 바로 얻는 건 무엇인가요?",
+   over:"\"첫 달 0원\"만 크게 쓰고|다음 달부터 내는 돈은 작게 숨기기"},
+  {name:"앵커링", mean:"처음 본 숫자가 기준이 되어서,|그다음 숫자를|그 기준으로 판단해요.",
+   before:"1회 수강료 5만 원", after:"재료를 따로 사면 8만 원,|수업은 재료까지 5만 원",
+   ask:"내 가격 옆에 둘 수 있는|진짜 비교 숫자는요?",
+   over:"판 적 없는 가격을 정가로 써 놓고|할인하는 척하기"},
+  {name:"손실 회피", mean:"얻는 기쁨보다|잃는 아픔이|더 크게 느껴져요.",
+   before:"대파 오래 보관하는 법", after:"대파,|이번에도 반은 버리셨죠?",
+   ask:"내 고객이 지금 모르고|잃고 있는 건 무엇인가요?",
+   over:"\"지금 안 하면 평생 후회합니다\"처럼|근거 없이 겁주기"},
+  {name:"희소성", mean:"구하기 어려우면|더 귀해 보이고,|더 갖고 싶어져요.",
+   before:"한정 수량! 마감 임박!", after:"오븐이 하나라|하루 12개만 구워요",
+   ask:"내 상품이 정말로 적은|이유가 있나요?",
+   over:"새로 고치면 다시 시작되는|가짜 마감 시계 달기",
+   warn:"정말로 적은 이유가 없다면 쓰지 말고,|그다음 심리를 쓰세요."},
+  {name:"목표 가속", mean:"끝이 가까워 보일수록|더 열심히 해요.",
+   before:"10회 이용 시 1회 무료", after:"오늘 두 칸 먼저 찍어 드렸어요.|여덟 번 남았어요",
+   ask:"내 고객에게 미리 찍어 줄 수 있는|두 칸은요?",
+   over:"다 채워 갈 때쯤 조건을 바꾸거나|유효 기간을 줄이기"},
+  {name:"호기심 격차", mean:"아는 것과 알고 싶은 것 사이에|틈이 보이면|채우고 싶어져요.",
+   before:"블로그 제목 잘 쓰는 법", after:"조회수는 같은데 문의만 3배,|바꾼 건 제목 한 단어",
+   ask:"내 글에서 고객이 가장 궁금해할|빈칸 하나는요?",
+   over:"본문에 답이 없는|낚시 제목 쓰기"},
+  {name:"자기 관련성", mean:"내 이야기 같으면|더 잘 보고,|더 오래 기억해요.",
+   before:"모든 직장인을 위한 도시락", after:"점심 회의 끝나고|1시 반에 먹는 사람에게",
+   ask:"내 고객의 하루 중 한 장면을|시간까지 써 보세요.",
+   over:"몸무게나 병력처럼 민감한 정보를|아는 척하며 콕 집어 말하기"},
+  {name:"바넘 효과", mean:"누구에게나 맞는 말도,|나만을 위한 말이라고 하면|꼭 맞게 느껴져요.",
+   before:"성격 테스트 해 보세요", after:"겉으론 괜찮다는데,|집에 와서 혼자 곱씹는 편이죠?",
+   ask:"내 고객이 \"어, 이거 난데\" 할|문장은요?",
+   over:"재미로 만든 테스트를|진단이나 검사라고 소개하기"}
+];
+/* 보기: [문구, 2점 심리, 1점 심리] */
+const QUESTIONS = [
+  {q:"고객이 가장 자주 하는 말은|무엇인가요?", o:[
+    ["\"생각보다 비싸네요\"","앵커링","손실 회피"],
+    ["\"다음에 할게요\"","현재 편향","희소성"],
+    ["아무 말 없이 그냥 지나가요","호기심 격차","자기 관련성"],
+    ["\"저한테도 맞을까요?\"","자기 관련성","바넘 효과"]]},
+  {q:"고객은 어디에서|가장 많이 멈추나요?", o:[
+    ["제목만 보고 넘겨요","호기심 격차","자기 관련성"],
+    ["가격을 보고 나가요","앵커링","현재 편향"],
+    ["신청하거나 쓰다가|중간에 그만둬요","목표 가속","현재 편향"],
+    ["\"좋네요\" 하고 끝나요","손실 회피","희소성"]]},
+  {q:"내 상품이 좋다는 걸|고객은 언제 느끼나요?", o:[
+    ["사자마자 바로","현재 편향","호기심 격차"],
+    ["몇 번 써 봐야","목표 가속","현재 편향"],
+    ["안 써서 손해를 본 뒤에야","손실 회피","앵커링"],
+    ["사람마다 느끼는 게 달라요","바넘 효과","자기 관련성"]]},
+  {q:"지금 진짜로 말할 수 있는 것은|무엇인가요?", o:[
+    ["만들 수 있는 수량이나 자리가|정말 적어요","희소성","현재 편향"],
+    ["따로 하면 얼마가 드는지|숫자로 보여 줄 수 있어요","앵커링","손실 회피"],
+    ["고객이 지금 버리는|돈이나 시간을 알아요","손실 회피","앵커링"],
+    ["고객의 하루를 아주 잘 알아요","자기 관련성","바넘 효과"]]},
+  {q:"고객이 무엇을 해 주면|가장 좋을까요?", o:[
+    ["정해진 날까지 신청하기","희소성","현재 편향"],
+    ["작게라도 오늘 시작하기","현재 편향","목표 가속"],
+    ["끝까지 하고 다시 오기","목표 가속","손실 회피"],
+    ["친구에게 보내기","바넘 효과","호기심 격차"]]},
+  {q:"지금 가장 고치고 싶은 문장은|어디인가요?", o:[
+    ["제목이나 첫 문장","호기심 격차","자기 관련성"],
+    ["\"이런 분께 추천해요\" 부분","자기 관련성","바넘 효과"],
+    ["신청 마감 안내","희소성","손실 회피"],
+    ["공유하거나 소문내는 문구","바넘 효과","호기심 격차"]]}
+];
+
+/* 고른 답 전체로 매번 처음부터 계산해요. */
+function rank(answers){
+  const rows = RESULTS.map((r, order) => ({r, order, score:0, twos:0, last:-1}));
+  const find = name => rows.find(x => x.r.name === name);
+  answers.forEach((pick, i) => {
+    const [, two, one] = QUESTIONS[i].o[pick];
+    const a = find(two);
+    a.score += 2; a.twos += 1; a.last = i;
+    find(one).score += 1;
+  });
+  return rows.sort((a, b) => b.score - a.score || b.twos - a.twos || b.last - a.last || a.order - b.order);
+}
+/* 계산 끝 */
+
+const $ = id => document.getElementById(id);
+let answers = [];
+let now = 0;
+
+function put(el, text){
+  el.textContent = "";
+  text.split("|").forEach((part, i) => {
+    if (i) el.append(document.createElement("br"));
+    el.append(part);
+  });
+}
+function show(id, focusEl){
+  ["start","quiz","result"].forEach(s => { $(s).hidden = s !== id; });
+  window.scrollTo(0, 0);
+  focusEl.focus({preventScroll:true});
+}
+
+function showQuestion(){
+  const item = QUESTIONS[now];
+  $("qnum").textContent = now + 1;
+  $("count").textContent = (now + 1) + "/6";
+  $("count").setAttribute("aria-label", "질문 6개 중 " + (now + 1) + "번째");
+  [...$("steps").children].forEach((s, i) => s.classList.toggle("on", i <= now));
+  put($("qtext"), item.q);
+  $("opts").textContent = "";
+  item.o.forEach((opt, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    const span = document.createElement("span");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(answers[now] === i));
+    put(span, opt[0]);
+    b.append(span);
+    b.addEventListener("click", () => choose(i));
+    li.append(b);
+    $("opts").append(li);
+  });
+  show("quiz", $("qtext"));
+}
+function choose(i){
+  answers[now] = i;
+  if (now < QUESTIONS.length - 1) { now += 1; showQuestion(); }
+  else showResult();
+}
+function fill(prefix, r){
+  $(prefix + "Name").textContent = r.name;
+  $(prefix + "Tag").textContent = r.name;
+  put($(prefix + "Mean"), r.mean);
+  put($(prefix + "Before"), r.before);
+  put($(prefix + "After"), r.after);
+  put($(prefix + "Ask"), r.ask);
+  put($(prefix + "Over"), r.over);
+  $(prefix + "Warn").hidden = !r.warn;
+  put($(prefix + "Warn"), r.warn || "");
+}
+function openNext(open){
+  $("nextBtn").setAttribute("aria-expanded", String(open));
+  $("more").hidden = !open;
+}
+function showResult(){
+  const [first, second] = rank(answers);
+  $("rService").textContent = $("service").value.trim() || "내 서비스";
+  fill("r", first.r);
+  fill("n", second.r);
+  $("copy").value = "";
+  $("copyMsg").textContent = "";
+  $("linkMsg").hidden = true;
+  openNext(false);
+  show("result", $("rName"));
+}
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const back = document.activeElement;
+    const t = document.createElement("textarea");
+    t.value = text;
+    t.readOnly = true;
+    t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:17px";
+    document.body.append(t);
+    t.select();
+    t.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    t.remove();
+    if (back) back.focus({preventScroll:true});
+    return ok;
+  }
+}
+
+$("startForm").addEventListener("submit", e => {
+  e.preventDefault();
+  answers = []; now = 0;
+  showQuestion();
+});
+$("prev").addEventListener("click", () => {
+  if (now === 0) show("start", $("startTitle"));
+  else { now -= 1; showQuestion(); }
+});
+$("nextBtn").addEventListener("click", () => openNext($("more").hidden));
+$("copyBtn").addEventListener("click", async () => {
+  const text = $("copy").value.trim();
+  if (!text) {
+    $("copyMsg").textContent = "카피를 한 줄 먼저 적어 주세요.";
+    $("copy").focus();
+    return;
+  }
+  $("copyMsg").textContent = await copyText(text) ? "내 카피를 복사했어요." : "복사가 안 됐어요. 글을 길게 눌러 복사해 주세요.";
+});
+$("linkBtn").addEventListener("click", async () => {
+  const url = location.href.split("#")[0];
+  const ok = await copyText(url);
+  $("linkMsg").hidden = false;
+  $("linkMsg").textContent = !ok ? "복사가 안 됐어요. 주소창의 주소를 복사해 주세요."
+    : location.protocol === "file:" ? "내 컴퓨터 파일 주소를 복사했어요. 인터넷에 올린 뒤에 공유해 주세요."
+    : "링크를 복사했어요.";
+});
+$("again").addEventListener("click", () => {
+  answers = []; now = 0;
+  show("start", $("startTitle"));
+});
+</script>
+</body>
+</html>
