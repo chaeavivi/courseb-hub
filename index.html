@@ -69,9 +69,32 @@ header{border-bottom:1px solid var(--line);padding:40px 0 28px}
 .seg button[aria-selected=true]{color:var(--bg)}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1)}
 </style>
+<style>
+.navrow{display:flex;gap:10px;align-items:center}.navrow .seg{flex:1 1 auto;min-width:0}
+.findbtn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+@media(max-width:560px){.findbtn{padding:0 16px}.findbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.find{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(80vh,760px);margin:8vh auto auto;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.find[open]{display:flex;flex-direction:column}
+.find::backdrop{background:rgba(0,0,0,.5)}
+.findtop{display:flex;gap:8px;align-items:center;padding:16px;border-bottom:2px solid var(--ink)}
+.findtop input{flex:1;min-width:0;min-height:48px;padding:0 4px;border:0;background:none;color:inherit;font-size:19px;font-weight:600;outline:0}
+.findtop button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;font-size:15px;cursor:pointer}
+.findmsg{margin:0;padding:14px 20px 4px;color:var(--muted);font-size:15px}
+.findchips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px 20px}
+.findchips button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;font-size:15px;cursor:pointer}
+.findlist{list-style:none;margin:0;padding:4px 8px 12px;overflow-y:auto}
+.findlist button{display:block;width:100%;padding:14px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;cursor:pointer}
+.findlist li:last-child button{border-bottom:0}
+.findlist button:hover,.findlist button.on{background:var(--soft)}
+.findlist small{display:block;color:var(--red);font-size:14px;font-weight:700}
+.findlist b{display:block;margin:2px 0;font-size:18px;line-height:1.4}
+.findlist span{display:block;color:var(--muted);font-size:15px;line-height:1.55}
+.findlist mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.found{outline:3px solid var(--red);outline-offset:8px;border-radius:6px}
+</style>
 <div class="navbar">
   <div class="wrap">
-    <nav class="seg" role="tablist" aria-label="허브 탭">
+    <div class="navrow"><nav class="seg" role="tablist" aria-label="허브 탭">
       <span class="pill" aria-hidden="true"></span>
       <button role="tab" data-tab="start" aria-selected="true">시작하기</button>
       <button role="tab" data-tab="d28">12/28 브랜딩</button>
@@ -81,6 +104,7 @@ header{border-bottom:1px solid var(--line);padding:40px 0 28px}
       <button role="tab" data-tab="tools">도구</button>
       <button role="tab" data-tab="trial">체험단</button>
     </nav>
+    <button class="findbtn" id="findOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>찾기</span></button></div>
   </div>
 </div>
 
@@ -349,6 +373,12 @@ a.where:hover{border-color:var(--ink);color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 </style>
 <footer><div class="wrap">© 2026 아넥스HR교육원</div></footer>
+<dialog class="find" id="find" aria-label="허브에서 찾기">
+  <div class="findtop"><input id="findQ" type="search" autocomplete="off" enterkeyhint="go" placeholder="예: 깃허브 연결이 안 돼요" aria-label="찾을 내용"><button type="button" id="findClose">닫기</button></div>
+  <p class="findmsg" id="findMsg" role="status"></p>
+  <div class="findchips" id="findChips"></div>
+  <ul class="findlist" id="findList"></ul>
+</dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -950,6 +980,106 @@ $('#ghform').addEventListener('submit',async e=>{
   btn.disabled=false;
 });
 ghLoad();
+
+/* 허브에서 찾기: 화면에 있는 내용을 조각으로 나눠 이 브라우저 안에서만 찾습니다 (밖으로 보내지 않음) */
+const FIND_SYN=['깃허브 깃헙 깃 github 저장소 레포','버셀 vercel 배포 링크받기','연결 커넥터 connect','클로드 claude','챗지피티 지피티 gpt chatgpt','제미나이 gemini','캔바 canva','메일 이메일 gmail 지메일','안돼 안됨 안보 막힐 막히 에러 오류 실패 충돌','릴스 숏폼 숏츠 쇼츠 영상 동영상','보도자료 기사','캐러셀 카드뉴스 pdf','사진 증명사진 이미지 그림','제휴 쿠팡 파트너스 수수료 수익','체험단 협찬 레뷰','채용 취업 공고 구직','커피챗 헤드헌터 1촌','디자인 ui ux 시안','첫1초 후킹 훅 카피 문구','seo aeo geo 검색노출','말투 톤앤매너 스킬','코덱스 codex','구글폼 설문 폼 신청서','회고 til','심리 심리학','협업 브랜치 풀리퀘스트','포트폴리오 포폴','광고표시 표기 대가성','용어 뜻','발행기 임시저장 자동화'].map(g=>g.split(' '));
+const FIND_STOP=new Set('어떻게 어디 어디서 어디에 있어 있어요 있나요 뭐 뭐야 뭐예요 무엇 하는 하는법 방법 법 좀 저 나 내 제 그 이 것 거 수 때 해 해요 하고 싶어 싶어요 싶은데 알려줘 알려주세요 찾아줘 찾고 보여줘 주세요 줘 왜 안 못 잘 다시 관련 대해 대한 하기 만드는 쓰는 쓰기'.split(' '));
+const FIND_EX=['깃허브 연결이 안 돼요','내 링크 받는 법','강사님께 메일','체험단 신청','보도자료 제목','디자인 고치기','캐러셀 표지 그림','제휴 링크 넣는 자리'];
+const fnorm=t=>t.toLowerCase().replace(/\s+/g,' ').trim(),fpack=t=>fnorm(t).replace(/[\s·,.'"()\[\]?!:]/g,'');
+const fstem=w=>{const r=w.replace(/(에서는|으로는|이라는|에서|에게|한테|으로|이나|까지|부터|처럼|은|는|이|가|을|를|에|로|의|도|와|과|만|요)$/,'');return r.length>=2?r:w};
+let FDOC=[];
+function findIndex(){
+  FDOC=[];
+  const tabName=id=>document.querySelector(`.seg button[data-tab="${id}"]`).textContent;
+  const add=(el,tab,where,title,body)=>{title=title.replace(/\s+/g,' ').trim();if(title)FDOC.push({el,tab,where,title,body:body.replace(/\s+/g,' ').trim(),T:fpack(title),W:fpack(where),X:fpack(body)})};
+  Object.keys(DAYS).forEach(id=>document.querySelectorAll(`#tab-${id} .period`).forEach(p=>{
+    const name=p.querySelector('.ph h3').textContent,where=`${tabName(id)} › ${p.querySelector('.ph .t').textContent} ${name}`;
+    add(p,id,tabName(id),name,p.querySelector('.ph .g').textContent);
+    p.querySelectorAll('.sub,.prompt,.box,.tool,details').forEach(n=>{
+      if(n.dataset.from||n.parentElement.closest('.sub,.prompt,.box,.tool,details'))return;
+      const h=n.querySelector('h4,.ttl,b,summary');if(!h)return;
+      const hc=h.cloneNode(true);hc.querySelectorAll('i,.where').forEach(x=>x.remove());
+      const c=n.cloneNode(true);c.querySelectorAll('h4,.top,button,.where').forEach(x=>x.remove());
+      const ta=n.querySelector('textarea');
+      add(n,id,where,hc.textContent,[...c.querySelectorAll('*')].filter(x=>!x.children.length&&x.tagName!=='TEXTAREA').map(x=>x.textContent).join(' ')+(ta?' 프롬프트 '+ta.value:''));
+    });
+  }));
+  ['start','tools'].forEach(id=>{
+    document.querySelectorAll(`#tab-${id} .sec`).forEach(sec=>{
+      let body=(sec.querySelector('span')||{}).textContent||'';
+      if(sec.id!=='github')for(let n=sec.nextElementSibling;n&&!n.matches('.sec');n=n.nextElementSibling)body+=' '+(n.textContent||'');
+      add(sec,id,tabName(id),sec.querySelector('h3').textContent,body);
+    });
+    document.querySelectorAll(`#tab-${id} .tool`).forEach(n=>add(n,id,tabName(id),n.querySelector('b').textContent,n.querySelector('p').textContent));
+  });
+}
+function findTerms(q){
+  const words=fnorm(q).replace(/[?!.,'"()]/g,' ').replace(/(링크|주소)(를|을)?\s*받\S*/g,'링크받기').replace(/안\s*(되|돼|됨|보|나|열)/g,'안$1').split(' ').filter(Boolean);
+  let t=words.map(w=>/^안(되|돼|됨|보|나|열)/.test(w)?'안돼':fstem(w)).filter(w=>!FIND_STOP.has(w));
+  if(!t.length)t=words.map(fstem);
+  return [...new Set(t)].map(w=>{const alt=new Set();FIND_SYN.forEach(g=>{if(g.some(x=>x===w||(x.length>1&&w.length>1&&(w.startsWith(x)||x.startsWith(w)))))g.forEach(x=>alt.add(x))});alt.delete(w);return {w,alt:[...alt]}});
+}
+function findRun(q){
+  const terms=findTerms(q),whole=fpack(q),N=FDOC.length;
+  const hit=(d,x)=>(d.T.includes(x)?7:0)+(d.W.includes(x)?2:0)+(d.X.includes(x)?2+Math.min(2,d.X.split(x).length-2)*.4:0);
+  const grams=w=>w.length<3?[]:[...Array(w.length-1)].map((_,i)=>w.slice(i,i+2));
+  const score=FDOC.map(d=>({d,s:0,m:0}));
+  terms.forEach(({w,alt})=>{
+    const raw=FDOC.map(d=>{let v=hit(d,w);if(alt.length)v=Math.max(v,...alt.map(a=>hit(d,a)*.7));
+      if(!v){const g=grams(w);if(g.length){const r=g.filter(x=>d.T.includes(x)).length/g.length;if(r>=.6)v=r*3}}return v});
+    const df=raw.filter(Boolean).length;if(!df)return;
+    const idf=Math.log(1+N/df);raw.forEach((v,i)=>{if(v){score[i].s+=v*idf;score[i].m++}});
+  });
+  score.forEach(x=>{x.s*=.4+.6*x.m/Math.max(1,terms.length);if(whole.length>2&&x.d.T.includes(whole))x.s+=20});
+  const out=score.filter(x=>x.s>0).sort((a,b)=>b.s-a.s),top=out[0]?out[0].s:0;
+  return {terms,list:out.filter(x=>x.s>=top*.25).slice(0,8).map(x=>x.d)};
+}
+const fEsc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function findSnip(d,terms){
+  const low=d.body.toLowerCase(),ws=terms.flatMap(t=>[t.w,...t.alt]).filter(x=>x.length>1);
+  let at=-1;for(const w of ws){at=low.indexOf(w);if(at>=0)break}
+  const st=Math.max(0,at-28),cut=(st?'…':'')+d.body.slice(st,st+92)+(d.body.length>st+92?'…':'');
+  const re=ws.length?new RegExp('('+ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'):null;
+  return re?fEsc(cut).replace(re,'<mark>$1</mark>'):fEsc(cut);
+}
+let FRES=[],FON=0;
+function findDraw(){
+  const q=$('#findQ').value.trim(),L=$('#findList'),M=$('#findMsg'),C=$('#findChips');
+  if(!q){FRES=[];L.innerHTML='';M.textContent='헷갈리는 것을 말하듯 적어 보세요. 누르면 그 자리로 바로 갑니다.';C.style.display='';return}
+  const r=findRun(q);FRES=r.list;FON=0;
+  C.style.display=FRES.length?'none':'';
+  M.textContent=FRES.length?`${FRES.length}곳을 찾았습니다.`:'맞는 내용이 없습니다. 낱말 하나로 줄여 보거나 아래에서 골라 보세요.';
+  L.innerHTML=FRES.map((d,i)=>`<li><button type="button" data-find="${i}"${i?'':' class="on"'}><small>${fEsc(d.where)}</small><b>${fEsc(d.title)}</b><span>${findSnip(d,r.terms)}</span></button></li>`).join('');
+  L.scrollTop=0;
+}
+function findOpen(){findIndex();$('#find').showModal();$('#findQ').select();findDraw()}
+function findGo(i){
+  const d=FRES[i];if(!d)return;
+  $('#find').close();show(d.tab,false);
+  history.replaceState(null,'','#'+(/^(d\d+|more|trial)-\d/.test(d.el.id)?d.el.id:d.tab));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const y=d.el.getBoundingClientRect().top+scrollY-$('.navbar').offsetHeight-24;scrollTo({top:y});
+    document.querySelectorAll('.found').forEach(x=>x.classList.remove('found'));
+    d.el.classList.add('found');setTimeout(()=>d.el.classList.remove('found'),2600);
+  }));
+}
+$('#findChips').innerHTML=FIND_EX.map(x=>`<button type="button" data-ex="${x}">${x}</button>`).join('');
+$('#findOpen').addEventListener('click',findOpen);
+$('#findClose').addEventListener('click',()=>$('#find').close());
+$('#findQ').addEventListener('input',findDraw);
+$('#findQ').addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter'){e.preventDefault();findGo(FON)}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&FRES.length){e.preventDefault();FON=(FON+(e.key==='ArrowDown'?1:-1)+FRES.length)%FRES.length;
+    document.querySelectorAll('#findList button').forEach((b,i)=>{b.classList.toggle('on',i===FON);if(i===FON)b.scrollIntoView({block:'nearest'})})}
+});
+$('#find').addEventListener('click',e=>{
+  if(e.target.id==='find')return $('#find').close();
+  const g=e.target.closest('[data-find]'),x=e.target.closest('[data-ex]');
+  if(g)findGo(+g.dataset.find);if(x){$('#findQ').value=x.dataset.ex;findDraw();$('#findQ').focus()}
+});
+addEventListener('keydown',e=>{if($('#find').open)return;const t=e.target.matches&&e.target.matches('input,textarea,select');
+  if((e.key==='/'&&!t)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();findOpen()}});
 
 /* boot */
 loadBrand();renderAll();renderSvcs();renderTools();
