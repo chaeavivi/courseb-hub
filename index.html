@@ -590,6 +590,9 @@ periods:[
   ['시간이 남으면: 오프라인 버전',['ChatGPT','Claude'],()=>`방금 기획한 테스트를 오프라인 행사 부스에서 쓸 수 있게 바꿔 줘.\n- 투표판 버전 (스티커로 고르기)\n- 퀴즈 버전 (3문제, 맞히면 혜택)\n- MBTI형 버전 (4칸 중 내 유형 고르기)\n버전마다 준비물, 진행 1분 대본, 남는 데이터를 적어 줘.`]
  ]},
  {n:'13:00',t:'GitHub 협업 이론',g:'GitHub은 파일을 저장하고 바뀐 기록을 남기는 곳입니다. 이번 수업 허브도 GitHub Pages로 올라가 있습니다.',ps:[
+  {h:'처음 설정 1. 가입하고 저장소 만들기',steps:['github.com에서 Sign up을 누르고 이메일, 비밀번호, 아이디(영어)를 적습니다','메일로 온 숫자 코드를 넣습니다','오른쪽 위 + 를 누르고 New repository를 고릅니다','Repository name을 영어로 씁니다. 예: my-test','Public이나 Private을 고릅니다. GitHub Pages로 배포할 사람은 Public, Vercel로 할 사람은 둘 다 됩니다','README는 끈 채로 Create repository를 누릅니다'],links:[['GitHub 열기','https://github.com/signup']]},
+  {h:'처음 설정 2. 파일 올리기 (설치 없이)',steps:['저장소 화면에서 uploading an existing file을 누릅니다','index.html을 끌어다 놓습니다. 비밀번호나 키가 든 파일은 올리지 않습니다','초록색 Commit changes를 누릅니다','저장소에 index.html이 보이면 끝입니다']},
+  {h:'처음 설정 3. 링크 받기 (Vercel)',steps:['Vercel에서 Sign Up을 누르고 Continue with GitHub를 고릅니다','Add New에서 Project를 누릅니다','내 저장소 옆 Import를 누릅니다. 안 보이면 GitHub 권한 설정에서 그 저장소를 골라 줍니다','Deploy를 누르고 기다립니다','나온 주소를 휴대폰으로 열어 봅니다'],links:[['Vercel 열기','https://vercel.com/signup']]},
   {h:'원리 3개',table:[['용어','뜻'],['저장소 (repository)','프로젝트 폴더 하나'],['커밋 (commit)','"이때 이렇게 바꿨다"는 저장 기록'],['GitHub Pages','저장소의 HTML을 바로 웹사이트로 열어 주는 기능']]},
   {h:'협업 4기능',table:[['기능','뜻','마케터 업무로 비유하면'],['협업자 초대','저장소에 편집자 추가','구글 문서 편집자로 공유'],['이슈','할 일·요청·피드백 카드','팀 업무 요청 게시판'],['브랜치','원본은 두고 복사본에서 작업','"기획안_v2_수정" 파일 따로 만들기'],['풀 리퀘스트','내 수정본을 합쳐 달라는 요청 → 검토 → 합치기','팀장에게 수정본 올리고 컨펌받기']]},
   {h:'흐름',steps:['원본(main)','내 브랜치에서 수정','풀 리퀘스트','동료 검토·댓글','승인 → 합치기','웹사이트 자동 반영']},
