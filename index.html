@@ -964,7 +964,7 @@ const ghClean=v=>v.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?github\.
 function ghMsg(t,c){const m=$('#gh-msg');m.textContent=t;m.className='ghmsg '+(c||'')}
 async function ghLoad(){
   try{const r=await fetch(GH_URL);const d=await r.json();if(!d.ok)return;
-    const ul=$('#gh-list');ul.replaceChildren(...d.rows.map(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href='https://github.com/'+encodeURIComponent(x.github);a.target='_blank';a.rel='noopener';a.textContent=x.name+' ';const b=document.createElement('b');b.textContent='@'+x.github;a.append(b);li.append(a);return li}));
+    const ul=$('#gh-list');ul.replaceChildren(...d.rows.filter(x=>!x.name.startsWith('[1월]')).map(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href='https://github.com/'+encodeURIComponent(x.github);a.target='_blank';a.rel='noopener';a.textContent=x.name+' ';const b=document.createElement('b');b.textContent='@'+x.github;a.append(b);li.append(a);return li}));
   }catch(e){}
 }
 try{const g=JSON.parse(store.get('ghReg')||'null');if(g){$('#gh-name').value=g.name||'';$('#gh-id').value=g.github||''}}catch(e){}
